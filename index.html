@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ฝึกพิมพ์สูตรคูณ 2–25 | สปีดเทสต์เตรียมสอบตำรวจ</title>
+    <title>ฝึกพิมพ์สูตรคูณ 2–25 | ระบบบัญชี 3 ล็อก & บันทึกถาวร</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: IBM Plex Sans Thai & Prompt -->
+    <!-- Google Fonts: Prompt & IBM Plex Sans Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -21,16 +20,15 @@
                     },
                     colors: {
                         navy: {
-                            950: '#0b1120',
-                            900: '#111827',
-                            850: '#172033',
+                            950: '#070c17',
+                            900: '#0f172a',
+                            850: '#152036',
                             800: '#1e293b',
                         }
                     },
                     animation: {
                         'shake': 'shake 0.35s cubic-bezier(.36,.07,.19,.97) both',
                         'pop': 'pop 0.22s ease-out',
-                        'flash-green': 'flashGreen 0.3s ease-out',
                     },
                     keyframes: {
                         shake: {
@@ -42,10 +40,6 @@
                         pop: {
                             '0%': { transform: 'scale(0.96)', opacity: '0' },
                             '100%': { transform: 'scale(1)', opacity: '1' }
-                        },
-                        flashGreen: {
-                            '0%': { boxShadow: '0 0 0 0 rgba(16, 185, 129, 0.5)' },
-                            '100%': { boxShadow: '0 0 0 12px rgba(16, 185, 129, 0)' }
                         }
                     }
                 }
@@ -54,317 +48,444 @@
     </script>
     <style>
         body {
-            background-color: #0b1120;
+            background-color: #070c17;
             color: #f1f5f9;
             font-family: "IBM Plex Sans Thai", "Prompt", sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        .tabular-nums {
-            font-variant-numeric: tabular-nums;
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
-        /* Hide number input spinners */
-        input[type=number]::-webkit-inner-spin-button, 
-        input[type=number]::-webkit-outer-spin-button { 
-            -webkit-appearance: none; 
-            margin: 0; 
+        input[type=number] { -moz-appearance: textfield; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b1120;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #070c17; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+<body class="min-h-screen flex flex-col bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/40 via-navy-950 to-navy-950 selection:bg-indigo-500 selection:text-white">
 
-    <!-- ================= TOP HEADER ================= -->
-    <header class="w-full border-b border-slate-800/90 bg-navy-900/80 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+    <!-- ================= TOP BAR ================= -->
+    <header class="w-full border-b border-slate-800/80 bg-navy-900/80 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="handleLogoClick()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
                     <span class="text-white font-bold text-xl leading-none">×</span>
                 </div>
                 <div>
-                    <h1 class="font-bold text-slate-100 text-sm sm:text-base leading-tight">ฝึกพิมพ์สูตรคูณ 2–25</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-400">สปีดเทสต์เตรียมสอบตำรวจ / สอบแข่งขัน</p>
+                    <h1 class="font-bold text-white text-sm sm:text-base leading-tight">ฝึกพิมพ์สูตรคูณ 2–25</h1>
+                    <p class="text-[11px] text-slate-400">สปีดเทสต์เตรียมสอบ • บันทึกถาวร</p>
                 </div>
             </div>
 
-            <!-- Right Controls: Profile Badge & Nav -->
+            <!-- Right Area: Live Timer + Active User Controls -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Live Timer (only visible in trainer) -->
+                <!-- Live Timer (Visible during trainer) -->
                 <div id="header-timer" class="hidden items-center gap-2 bg-navy-950 border border-emerald-500/30 px-3 py-1.5 rounded-xl">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span id="timer-display" class="tabular-nums font-bold text-emerald-400 text-sm">00:00</span>
                 </div>
 
-                <!-- Navigation Tabs -->
-                <nav id="main-nav" class="flex items-center bg-navy-950/90 p-1 rounded-xl border border-slate-800">
-                    <button id="nav-home" onclick="navigateTo('home')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-indigo-600 text-white">
-                        ฝึกพิมพ์
-                    </button>
-                    <button id="nav-history" onclick="navigateTo('history')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
-                        <span>ประวัติ & จุดอ่อน</span>
-                        <span id="nav-weak-badge" class="hidden px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-400 text-[10px] font-bold tabular-nums">0</span>
-                    </button>
-                </nav>
-
-                <!-- Active Profile Button -->
-                <button onclick="openProfileModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 hover:border-indigo-500/50 transition-all text-left">
-                    <div class="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-[11px] font-bold text-white" id="header-avatar">
-                        ?
-                    </div>
-                    <span id="header-profile-name" class="text-xs sm:text-sm font-medium text-slate-200 max-w-[90px] sm:max-w-[130px] truncate">บัญชีผู้ใช้</span>
+                <!-- Mute Toggle -->
+                <button id="btn-mute" onclick="toggleSound()" title="เปิด/ปิดเสียง" class="px-2.5 py-1.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-300 text-xs sm:text-sm transition-all">
+                    🔊
                 </button>
+
+                <!-- Active User Badge & Logout (Hidden on auth landing) -->
+                <div id="header-user-area" class="hidden items-center gap-2">
+                    <div id="header-user-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-850 border border-slate-700 text-xs sm:text-sm">
+                        <span id="header-user-icon">👤</span>
+                        <span id="header-user-name" class="font-semibold text-white max-w-[120px] truncate">ผู้ใช้</span>
+                    </div>
+                    <button onclick="logoutToAuth()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-200 hover:text-rose-300 text-xs font-medium transition-all">
+                        ออกจากระบบ / สลับบัญชี
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-8 flex flex-col items-center">
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-10 flex flex-col items-center">
 
-        <!-- ================= VIEW 1: HOME / SETUP ================= -->
-        <section id="view-home" class="w-full max-w-2xl animate-pop">
-            <div class="bg-navy-900 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40">
-                <div class="text-center mb-7">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-medium mb-3">
-                        <span>⚡</span> บันทึกสถิติและจุดอ่อนอัตโนมัติในบัญชี
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">เลือกโหมดฝึกความเร็ว</h2>
-                    <p class="text-slate-400 text-sm">ฝึกพิมพ์ทีละแม่เพื่อสร้างความคุ้นเคยและจับเวลาจริง</p>
+        <!-- ================= SCREEN 1: 3-BLOCK AUTH LANDING ================= -->
+        <section id="screen-auth" class="w-full animate-pop">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-medium mb-3">
+                    ✨ เลือกวิธีเข้าใช้งาน • ข้อมูลแยกบัญชีและบันทึกอัตโนมัติ
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2">ยินดีต้อนรับสู่เว็บฝึกพิมพ์สูตรคูณ 2–25</h2>
+                <p class="text-slate-400 text-sm sm:text-base">เลือก 1 ใน 3 ช่องทางด้านล่างเพื่อเริ่มฝึกพิมพ์และติดตามจุดอ่อนของคุณได้เลย</p>
+            </div>
+
+            <!-- 3 DISTINCT BLOCKS (Side-by-side on desktop, stacked on mobile) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+
+                <!-- ===== ล็อก 1: เข้าสู่ระบบ (สำหรับคนมีบัญชีแล้ว) ===== -->
+                <div class="glass-card border border-indigo-500/35 rounded-3xl p-6 shadow-2xl shadow-black/40 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold">ล็อกที่ 1</span>
+                            <span class="text-xl">🔑</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">เข้าสู่ระบบ</h3>
+                        <p class="text-xs text-slate-400 mb-5">สำหรับคนที่มีบัญชีแล้ว เพื่อโหลดประวัติและจุดอ่อนเดิม</p>
+
+                        <!-- Quick saved account chips -->
+                        <div id="saved-accounts-wrap" class="mb-4 hidden">
+                            <label class="block text-[11px] font-medium text-slate-400 mb-2">บัญชีที่บันทึกไว้ในเครื่องนี้ (คลิกเพื่อเลือกชื่อ):</label>
+                            <div id="saved-accounts-chips" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+
+                        <form onsubmit="handleLogin(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">ชื่อผู้ใช้ (Username)</label>
+                                <input id="login-username" type="text" autocomplete="username" placeholder="พิมพ์ชื่อผู้ใช้..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">รหัส PIN 4 หลัก</label>
+                                <input id="login-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm tracking-[0.35em] tabular-nums placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                            </div>
+
+                            <!-- Login Error Banner -->
+                            <div id="login-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-medium leading-relaxed"></div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98]">
+                                เข้าสู่ระบบ
+                            </button>
+                        </form>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 text-center">กดรีเฟรช (F5) ระบบจะจำบัญชีนี้ให้อัตโนมัติ</p>
                 </div>
 
-                <!-- 3 Modes -->
-                <div class="space-y-4 mb-6">
-                    <!-- Mode 1: Full 2-25 -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-600/20 via-purple-600/15 to-blue-600/20 border border-indigo-500/40 hover:border-indigo-400/70 transition-all">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- ===== ล็อก 2: สมัครสมาชิกใหม่ (สำหรับคนยังไม่เคยสมัคร) ===== -->
+                <div class="glass-card border border-emerald-500/35 rounded-3xl p-6 shadow-2xl shadow-black/40 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">ล็อกที่ 2</span>
+                            <span class="text-xl">📝</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">สมัครสมาชิกใหม่</h3>
+                        <p class="text-xs text-slate-400 mb-5">สำหรับคนยังไม่เคยสมัคร ระบบดักชื่อซ้ำ ห้ามทับบัญชีเดิม</p>
+
+                        <form onsubmit="handleRegister(event)" class="space-y-3.5">
                             <div>
-                                <div class="flex items-center gap-2 mb-1">
-                                    <span class="text-lg">🚀</span>
-                                    <h3 class="font-bold text-white text-base sm:text-lg">เรียงครบทุกแม่ (2–25)</h3>
-                                </div>
-                                <p class="text-xs text-slate-300" id="full-mode-desc">พิมพ์ทีละ 11 ข้อต่อแม่ (×2 ถึง ×12) รวม 264 ข้อ แล้วข้ามไปแม่ถัดไปอัตโนมัติ</p>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">ตั้งชื่อผู้ใช้ใหม่ (Username)</label>
+                                <input id="reg-username" type="text" maxlength="20" placeholder="เช่น บอล, ตั้ม, police01" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
                             </div>
-                            <button onclick="startFullMode()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95 shrink-0">
-                                เริ่มฝึกเลย
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">ตั้งรหัส PIN 4 หลัก (ตัวเลขเท่านั้น)</label>
+                                <input id="reg-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm tracking-[0.35em] tabular-nums placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1">ยืนยันรหัส PIN อีกครั้ง</label>
+                                <input id="reg-pin-confirm" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm tracking-[0.35em] tabular-nums placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                            </div>
+
+                            <!-- Register Error Banner -->
+                            <div id="reg-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-medium leading-relaxed"></div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-500/25 transition-all active:scale-[0.98]">
+                                สร้างบัญชีและเริ่มใช้งาน
                             </button>
+                        </form>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 text-center">ป้องกันชื่อซ้ำอัตโนมัติ (ไม่สนตัวพิมพ์เล็ก-ใหญ่)</p>
+                </div>
+
+                <!-- ===== ล็อก 3: ใช้งานแบบด่วน (Guest / ไม่ต้องสมัคร) ===== -->
+                <div class="glass-card border border-amber-500/35 rounded-3xl p-6 shadow-2xl shadow-black/40 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">ล็อกที่ 3</span>
+                            <span class="text-xl">⚡</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">ใช้งานแบบด่วน</h3>
+                        <p class="text-xs text-slate-400 mb-6">ไม่ต้องสมัครสมาชิก เข้าฝึกพิมพ์จับเวลาได้ทันที</p>
+
+                        <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs text-slate-300 mb-6">
+                            <div class="flex items-start gap-2">
+                                <span class="text-emerald-400 font-bold">✓</span>
+                                <span>เข้าฝึกพิมพ์สูตรคูณแม่ 2–25 ได้ครบทุกโหมด</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-emerald-400 font-bold">✓</span>
+                                <span>ดูสรุปเวลาและรายการข้อที่ผิดหลังจบแต่ละรอบได้ปกติ</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-amber-400 font-bold">!</span>
+                                <span><strong class="text-amber-300">ไม่บันทึกประวัติถาวร</strong> เมื่อปิดหรือสลับบัญชี</span>
+                            </div>
+                        </div>
+
+                        <button onclick="enterGuestMode()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-navy-950 font-bold text-base shadow-lg shadow-amber-500/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                            <span>⚡</span>
+                            <span>เริ่มฝึกแบบด่วนทันที</span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-4 text-center">สามารถกดสมัครสมาชิกภายหลังได้ทุกเมื่อ</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: DASHBOARD ================= -->
+        <section id="screen-dashboard" class="hidden w-full max-w-5xl animate-pop space-y-6">
+
+            <!-- Guest Warning Banner (Only visible in Guest Mode) -->
+            <div id="guest-banner" class="hidden bg-amber-500/10 border border-amber-500/35 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl">⚠️</span>
+                    <div>
+                        <p class="text-sm font-bold text-amber-300">โหมดด่วน (ไม่บันทึกประวัติถาวร)</p>
+                        <p class="text-xs text-amber-200/80">หากต้องการเก็บสถิติและคลังจุดอ่อนไว้ดูรอบหน้า แนะนำให้สมัครสมาชิกครับ</p>
+                    </div>
+                </div>
+                <button onclick="logoutToAuth()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs transition-all">
+                    ไปหน้าสมัคร / เข้าสู่ระบบ
+                </button>
+            </div>
+
+            <!-- Practice Launcher Card -->
+            <div class="glass-card border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/40">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">เริ่มฝึกพิมพ์สูตรคูณ</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">พิมพ์คำตอบครบหลักระบบตรวจให้ทันที ไม่ต้องกด Enter</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <label class="inline-flex items-center gap-2 cursor-pointer bg-navy-950 px-3 py-2 rounded-xl border border-slate-800">
+                            <input type="checkbox" id="opt-auto-check" checked class="accent-indigo-500 w-4 h-4">
+                            <span class="text-slate-200">ตรวจอัตโนมัติ</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Quick Start Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <button onclick="startFullSequential()" class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-left shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                <span>🚀</span> เรียงครบแม่ 2–25
+                            </div>
+                            <p class="text-xs text-indigo-100/90 mt-0.5">2×2..2×12 → 3×2..3×12 จนถึง 25×12 (264 ข้อ)</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl bg-white/20 text-white text-xs font-bold shrink-0">เริ่มเลย</span>
+                    </button>
+
+                    <button id="btn-retry-weak-bank" onclick="startWeakBankMode()" class="p-4 rounded-2xl bg-navy-850 hover:bg-navy-800 border border-rose-500/40 hover:border-rose-500 text-left transition-all active:scale-[0.98] flex items-center justify-between gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <div>
+                            <div class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                                <span>🎯</span> ฝึกเฉพาะข้อที่เคยผิด
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">ดึงสมการในคลังจุดอ่อนมาซ้อมย้ำ (<span id="dash-weak-count" class="text-rose-400 font-bold">0</span> ข้อ)</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold shrink-0">ซ่อมจุดอ่อน</span>
+                    </button>
+                </div>
+
+                <!-- Custom Range Selector -->
+                <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <span class="text-xs font-semibold text-slate-300">หรือเลือกช่วงแม่ที่ต้องการฝึกเอง</span>
+                        <div class="flex flex-wrap gap-1.5 text-xs">
+                            <button onclick="quickRange(2,12)" class="px-2.5 py-1 rounded-lg bg-navy-850 hover:bg-indigo-600/30 border border-slate-700 text-slate-300 transition-colors">แม่ 2–12</button>
+                            <button onclick="quickRange(13,25)" class="px-2.5 py-1 rounded-lg bg-navy-850 hover:bg-indigo-600/30 border border-slate-700 text-slate-300 transition-colors">แม่ 13–25</button>
+                            <button onclick="quickRange(16,25)" class="px-2.5 py-1 rounded-lg bg-navy-850 hover:bg-indigo-600/30 border border-slate-700 text-slate-300 transition-colors">แม่ 16–25</button>
                         </div>
                     </div>
-
-                    <!-- Mode 3: Fix Weak Points -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-navy-850 border border-rose-500/30 hover:border-rose-500/60 transition-all">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <div class="flex items-center gap-2 mb-1">
-                                    <span class="text-lg">🎯</span>
-                                    <h3 class="font-bold text-white text-base sm:text-lg">ซ่อมจุดอ่อน (เฉพาะข้อที่เคยผิด)</h3>
-                                    <span id="home-weak-count" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold tabular-nums">0 ข้อ</span>
-                                </div>
-                                <p class="text-xs text-slate-400">ดึงสมการที่ยังตกอยู่ใน "คลังจุดอ่อน" ของบัญชีนี้มาซ้อมย้ำจนแม่น</p>
-                            </div>
-                            <button id="btn-start-weak" onclick="startWeakMode()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all active:scale-95 shrink-0">
-                                ซ่อมจุดอ่อน
-                            </button>
+                    <div class="flex flex-wrap sm:flex-nowrap items-end gap-3">
+                        <div class="flex-1 min-w-[110px]">
+                            <label class="block text-[11px] text-slate-400 mb-1">เริ่มตั้งแต่แม่</label>
+                            <select id="sel-start" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-indigo-500"></select>
                         </div>
+                        <span class="text-slate-500 pb-2.5 font-bold">ถึง</span>
+                        <div class="flex-1 min-w-[110px]">
+                            <label class="block text-[11px] text-slate-400 mb-1">สิ้นสุดแม่</label>
+                            <select id="sel-end" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-indigo-500"></select>
+                        </div>
+                        <button onclick="startCustomRange()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all active:scale-95 shrink-0">
+                            เริ่มฝึกช่วงนี้
+                        </button>
                     </div>
+                </div>
+            </div>
 
-                    <!-- Mode 2: Custom Selection -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-navy-850 border border-slate-800">
-                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg">🧩</span>
-                                <h3 class="font-bold text-white text-base">เลือกแม่ที่ต้องการฝึกเอง</h3>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-xs">
-                                <button onclick="selectPresetRange(2, 12)" class="px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-indigo-600/30 border border-slate-700 text-slate-300 transition-colors">2–12</button>
-                                <button onclick="selectPresetRange(13, 25)" class="px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-indigo-600/30 border border-slate-700 text-slate-300 transition-colors">13–25</button>
-                                <button onclick="selectPresetRange(16, 25)" class="px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-indigo-600/30 border border-slate-700 text-slate-300 transition-colors">16–25</button>
-                                <button onclick="clearSelectedTables()" class="px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-rose-600/20 border border-slate-700 text-slate-400 transition-colors">ล้าง</button>
-                            </div>
+            <!-- Cumulative Stats & Backup (Only for Logged-in Users) -->
+            <div id="account-stats-section" class="space-y-6">
+                <!-- Export / Import JSON Bar -->
+                <div class="glass-card border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-bold text-white">สำรองข้อมูลบัญชี: <span id="dash-display-name" class="text-indigo-400"></span></p>
+                        <p class="text-xs text-slate-400">ส่งออกไฟล์ JSON เพื่อเก็บสำรองหรือย้ายประวัติข้ามเครื่องได้</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportAccountJSON()" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-200 text-xs font-medium transition-all flex items-center gap-1.5">
+                            <span>📤</span> ส่งออก JSON
+                        </button>
+                        <label class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-200 text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer">
+                            <span>📥</span> นำเข้า JSON
+                            <input type="file" accept=".json" class="hidden" onchange="importAccountJSON(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- คลังจุดอ่อนสะสม -->
+                <div class="glass-card border border-slate-800 rounded-3xl p-5 sm:p-6">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <span>🎯</span> คลังจุดอ่อนสะสม (จากทุกรอบที่ฝึก)
+                    </h3>
+                    <div id="dash-weak-empty" class="py-8 text-center text-sm text-slate-500 bg-navy-950/60 border border-slate-800/70 rounded-2xl">
+                        ยังไม่มีจุดอ่อนสะสม เริ่มฝึกพิมพ์ได้เลยครับ!
+                    </div>
+                    <div id="dash-weak-content" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4">
+                            <h4 class="text-xs font-bold text-rose-300 mb-3">แม่ที่พลาดบ่อย (เรียงมาก → น้อย)</h4>
+                            <div id="dash-weak-tables" class="flex flex-wrap gap-2"></div>
                         </div>
-
-                        <!-- Grid of Tables 2-25 -->
-                        <div id="table-selector-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5 mb-4">
-                            <!-- Populated by JS -->
-                        </div>
-
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-xs text-slate-400">เลือกไว้ <strong id="selected-tables-count" class="text-indigo-300">0</strong> แม่ (<span id="selected-questions-count">0</span> ข้อ)</span>
-                            <button id="btn-start-custom" onclick="startCustomMode()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all active:scale-95">
-                                เริ่มฝึกแม่ที่เลือก
-                            </button>
+                        <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4">
+                            <h4 class="text-xs font-bold text-amber-300 mb-3">ตัวคูณที่พลาดบ่อย (×2 ถึง ×12)</h4>
+                            <div id="dash-weak-mults" class="flex flex-wrap gap-2"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Settings Toggles -->
-                <div class="bg-navy-950/70 border border-slate-800/80 rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div>
-                            <p class="text-sm font-medium text-slate-200">ตรวจคำตอบอัตโนมัติ</p>
-                            <p class="text-[11px] text-slate-400">ตรวจทันทีเมื่อพิมพ์ครบหลักของคำตอบ (ไม่ต้องกด Enter)</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="opt-auto-check" class="sr-only peer" checked onchange="saveSettings()">
-                            <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
-                        </label>
+                <!-- ประวัติการฝึกย้อนหลัง -->
+                <div class="glass-card border border-slate-800 rounded-3xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span>🕒</span> ประวัติการฝึกย้อนหลัง
+                        </h3>
+                        <span id="dash-history-count" class="text-xs text-slate-400">0 รอบ</span>
                     </div>
-
-                    <div class="h-px bg-slate-800/70"></div>
-
-                    <div class="flex items-center justify-between gap-3">
-                        <div>
-                            <p class="text-sm font-medium text-slate-200">รวมตัวคูณ ×1 ด้วย (×1 ถึง ×12)</p>
-                            <p class="text-[11px] text-slate-400">ปกติจะเริ่มที่ ×2 ถึง ×12 (11 ข้อต่อแม่)</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="opt-include-one" class="sr-only peer" onchange="saveSettings()">
-                            <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
-                        </label>
+                    <div id="dash-history-empty" class="py-8 text-center text-sm text-slate-500 bg-navy-950/60 border border-slate-800/70 rounded-2xl">
+                        ยังไม่มีประวัติการฝึกในบัญชีนี้
                     </div>
-
-                    <div class="h-px bg-slate-800/70"></div>
-
-                    <div class="flex items-center justify-between gap-3">
-                        <div>
-                            <p class="text-sm font-medium text-slate-200">เสียงเอฟเฟกต์เบาๆ (Web Audio)</p>
-                            <p class="text-[11px] text-slate-400">ส่งเสียงติ๊งเมื่อถูก และเสียงเตือนสั้นๆ เมื่อผิด</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="opt-sound" class="sr-only peer" checked onchange="saveSettings()">
-                            <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
-                        </label>
+                    <div id="dash-history-table-wrap" class="hidden overflow-x-auto rounded-2xl border border-slate-800">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-navy-850 text-slate-400 border-b border-slate-800">
+                                    <th class="py-3 px-4 font-medium">วันที่ / เวลา</th>
+                                    <th class="py-3 px-4 font-medium">โหมด</th>
+                                    <th class="py-3 px-4 font-medium text-center">เวลารวม</th>
+                                    <th class="py-3 px-4 font-medium text-center">ความแม่นยำ</th>
+                                    <th class="py-3 px-4 font-medium text-center">ผิด (ข้อ)</th>
+                                    <th class="py-3 px-4 font-medium text-right">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-history-tbody" class="divide-y divide-slate-800/70 bg-navy-950/40"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= VIEW 2: ACTIVE TRAINER ================= -->
-        <section id="view-trainer" class="hidden w-full max-w-2xl">
-            <!-- Live Stats Bar -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-3">
-                <div class="bg-navy-900 border border-slate-800 rounded-2xl px-3 py-2 text-center">
-                    <span class="text-[10px] sm:text-xs text-slate-400 block">ความคืบหน้า</span>
+        <!-- ================= SCREEN 3: ACTIVE TRAINER ================= -->
+        <section id="screen-trainer" class="hidden w-full max-w-2xl">
+            <!-- Mini Counters -->
+            <div class="grid grid-cols-3 gap-2.5 mb-3">
+                <div class="glass-card border border-slate-800 rounded-2xl py-2 px-3 text-center">
+                    <span class="text-[11px] text-slate-400 block">ข้อที่</span>
                     <span class="text-sm sm:text-base font-bold tabular-nums text-white"><span id="tr-idx">1</span> / <span id="tr-total">0</span></span>
                 </div>
-                <div class="bg-navy-900 border border-slate-800 rounded-2xl px-3 py-2 text-center">
-                    <span class="text-[10px] sm:text-xs text-slate-400 block">เฉลี่ยต่อข้อ</span>
-                    <span id="tr-avg" class="text-sm sm:text-base font-bold tabular-nums text-indigo-400">0.0s</span>
+                <div class="glass-card border border-slate-800 rounded-2xl py-2 px-3 text-center">
+                    <span class="text-[11px] text-slate-400 block">ถูก</span>
+                    <span id="tr-correct" class="text-sm sm:text-base font-bold tabular-nums text-emerald-400">0</span>
                 </div>
-                <div class="bg-navy-900 border border-slate-800 rounded-2xl px-3 py-2 text-center">
-                    <span class="text-[10px] sm:text-xs text-slate-400 block">ถูก / ผิด</span>
-                    <span class="text-sm sm:text-base font-bold tabular-nums">
-                        <span id="tr-correct" class="text-emerald-400">0</span>
-                        <span class="text-slate-600">/</span>
-                        <span id="tr-wrong" class="text-rose-400">0</span>
-                    </span>
+                <div class="glass-card border border-slate-800 rounded-2xl py-2 px-3 text-center">
+                    <span class="text-[11px] text-slate-400 block">ผิด</span>
+                    <span id="tr-wrong" class="text-sm sm:text-base font-bold tabular-nums text-rose-400">0</span>
                 </div>
             </div>
 
-            <!-- Overall Progress Bar -->
+            <!-- Progress Bar -->
             <div class="w-full h-2 bg-navy-900 border border-slate-800 rounded-full overflow-hidden mb-4">
-                <div id="tr-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 transition-all duration-200" style="width: 0%"></div>
+                <div id="tr-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 transition-all duration-200" style="width: 0%"></div>
             </div>
 
-            <!-- Trainer Card -->
-            <div id="trainer-card" class="bg-navy-900 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 transition-all">
-                <!-- Current Table Header -->
+            <!-- Quiz Card -->
+            <div id="trainer-card" class="glass-card border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-                    <div class="flex items-center gap-2">
-                        <span id="tr-mode-badge" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">แม่ 2</span>
-                        <span id="tr-step-text" class="text-xs text-slate-400 tabular-nums"></span>
-                    </div>
-                    <span id="tr-weak-indicator" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-medium">
-                        ⚠️ ข้อนี้เคยผิดมาก่อน
+                    <span id="tr-table-indicator" class="px-3 py-1 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs sm:text-sm font-bold">
+                        แม่ 2 • ข้อ 1/11
                     </span>
+                    <span id="tr-mode-pill" class="text-xs text-slate-400">เรียงแม่ 2–25</span>
                 </div>
 
                 <!-- Multiplier Pills -->
                 <div id="tr-pills" class="flex flex-wrap justify-center gap-1.5 mb-7"></div>
 
-                <!-- Big Question -->
+                <!-- Equation -->
                 <div class="text-center mb-6">
                     <div class="inline-flex items-center justify-center gap-3 sm:gap-5 text-5xl sm:text-7xl font-bold tracking-tight tabular-nums text-white select-none">
                         <span id="q-base">2</span>
-                        <span class="text-purple-400 text-4xl sm:text-6xl">×</span>
+                        <span class="text-indigo-400 text-4xl sm:text-6xl">×</span>
                         <span id="q-mult">2</span>
                         <span class="text-slate-600 text-4xl sm:text-6xl">=</span>
                     </div>
                 </div>
 
-                <!-- Numeric Input -->
+                <!-- Answer Input -->
                 <div class="max-w-xs mx-auto mb-3">
-                    <input 
-                        type="number" 
-                        id="answer-input" 
-                        inputmode="numeric" 
-                        autocomplete="off" 
-                        placeholder="?"
-                        class="w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-navy-950 border-2 border-slate-700 text-white placeholder:text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 transition-all"
-                    >
+                    <input id="answer-input" type="number" inputmode="numeric" autocomplete="off" placeholder="?" class="w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-navy-950 border-2 border-slate-700 text-white placeholder:text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 transition-all">
                 </div>
 
-                <!-- Feedback Line -->
-                <div class="min-h-[48px] flex items-center justify-center text-center mb-5">
+                <!-- Feedback -->
+                <div class="min-h-[44px] flex items-center justify-center text-center mb-5">
                     <p id="tr-feedback" class="text-sm font-medium text-slate-500">พิมพ์คำตอบได้เลย</p>
                 </div>
 
-                <!-- Controls -->
+                <!-- Buttons -->
                 <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-4 border-t border-slate-800/80">
-                    <button onclick="submitAnswer()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm transition-all active:scale-95">
-                        ส่งคำตอบ (Enter)
+                    <button onclick="submitAnswer()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all active:scale-95">
+                        ส่งคำตอบ
                     </button>
                     <button onclick="skipQuestion()" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-300 font-medium text-sm transition-all active:scale-95">
-                        ข้าม (นับผิด)
+                        ข้ามข้อนี้ (นับผิด)
                     </button>
-                    <button onclick="finishSession()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-medium text-sm transition-all active:scale-95">
-                        จบและบันทึกรอบนี้
+                    <button onclick="finishSession()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/35 text-rose-300 font-medium text-sm transition-all active:scale-95">
+                        จบและสรุปผลตอนนี้
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- ================= VIEW 3: RESULTS SUMMARY ================= -->
-        <section id="view-summary" class="hidden w-full max-w-3xl animate-pop">
-            <div class="bg-navy-900 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40">
+        <!-- ================= SCREEN 4: SUMMARY ================= -->
+        <section id="screen-summary" class="hidden w-full max-w-3xl animate-pop">
+            <div class="glass-card border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40">
                 <div class="text-center mb-7">
-                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-2xl mb-3">
-                        📊
-                    </div>
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-2xl mb-3">📊</div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">สรุปผลการฝึกพิมพ์สูตรคูณ</h2>
-                    <p class="text-emerald-400 text-xs sm:text-sm font-medium">✓ บันทึกผลลงประวัติและคลังจุดอ่อนของบัญชี <span id="sum-profile-name"></span> เรียบร้อยแล้ว</p>
+                    <p id="sum-save-status" class="text-xs sm:text-sm font-medium text-emerald-400">✓ บันทึกผลลงบัญชีเรียบร้อยแล้ว</p>
                 </div>
 
                 <!-- 4 KPI Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4 text-center">
+                    <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 text-center">
                         <span class="text-xs text-slate-400 block mb-1">เวลารวม</span>
                         <span id="sum-time" class="text-2xl font-bold tabular-nums text-white">00:00</span>
                     </div>
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4 text-center">
+                    <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 text-center">
                         <span class="text-xs text-slate-400 block mb-1">เฉลี่ยต่อข้อ</span>
                         <span id="sum-avg" class="text-2xl font-bold tabular-nums text-indigo-400">0.0s</span>
                     </div>
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4 text-center">
+                    <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 text-center">
                         <span class="text-xs text-slate-400 block mb-1">ความแม่นยำ</span>
                         <span id="sum-acc" class="text-2xl font-bold tabular-nums text-emerald-400">0%</span>
                     </div>
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4 text-center">
+                    <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4 text-center">
                         <span class="text-xs text-slate-400 block mb-1">ถูก / ผิด</span>
                         <span class="text-xl sm:text-2xl font-bold tabular-nums">
                             <span id="sum-correct" class="text-emerald-400">0</span>
@@ -375,29 +496,24 @@
                 </div>
 
                 <!-- Weak Badges -->
-                <div id="sum-weak-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7 hidden">
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4">
-                        <h3 class="text-sm font-bold text-rose-300 mb-3 flex items-center gap-2">
-                            <span>⚠️</span> แม่ที่ต้องแก้ (เรียงจากพลาดบ่อย)
-                        </h3>
+                <div id="sum-weak-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                    <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4">
+                        <h3 class="text-sm font-bold text-rose-300 mb-3">⚠️ แม่ที่ต้องแก้</h3>
                         <div id="sum-weak-tables" class="flex flex-wrap gap-2"></div>
                     </div>
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4">
-                        <h3 class="text-sm font-bold text-amber-300 mb-3 flex items-center gap-2">
-                            <span>🎯</span> ตัวคูณที่พลาดบ่อย
-                        </h3>
+                    <div class="bg-navy-950/70 border border-slate-800 rounded-2xl p-4">
+                        <h3 class="text-sm font-bold text-amber-300 mb-3">🎯 ตัวคูณที่พลาดบ่อย</h3>
                         <div id="sum-weak-mults" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
 
-                <!-- Perfect Banner -->
                 <div id="sum-perfect" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5 text-center mb-7">
-                    <p class="text-emerald-400 font-bold text-lg">🎉 ยอดเยี่ยมมาก! รอบนี้ไม่มีจุดผิดพลาดเลย</p>
+                    <p class="text-emerald-400 font-bold text-lg">🎉 ยอดเยี่ยมมาก! รอบนี้ตอบถูกทุกข้อเลย</p>
                 </div>
 
-                <!-- Mistake Details Table -->
-                <div id="sum-table-wrap" class="mb-7 hidden">
-                    <h3 class="text-sm font-bold text-slate-200 mb-3">รายการจุดผิดพลาดทั้งหมดในรอบนี้</h3>
+                <!-- Wrong Answers Table -->
+                <div id="sum-mistakes-wrap" class="hidden mb-7">
+                    <h3 class="text-sm font-bold text-slate-200 mb-3">รายการข้อที่ตอบผิดในรอบนี้</h3>
                     <div class="overflow-x-auto rounded-2xl border border-slate-800">
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
@@ -408,178 +524,40 @@
                                     <th class="py-3 px-4 font-medium text-right">ผิด (ครั้ง)</th>
                                 </tr>
                             </thead>
-                            <tbody id="sum-mistakes-tbody" class="divide-y divide-slate-800/70 bg-navy-900"></tbody>
+                            <tbody id="sum-mistakes-tbody" class="divide-y divide-slate-800/70 bg-navy-950/40"></tbody>
                         </table>
                     </div>
                 </div>
 
                 <!-- Actions -->
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <button id="btn-retry-round" onclick="retryLastSessionMistakes()" class="hidden px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition-all active:scale-95">
-                        🔄 ฝึกซ้ำเฉพาะข้อที่ผิดรอบนี้ (<span id="retry-round-count">0</span>)
+                    <button id="btn-retry-now" onclick="retrySessionMistakes()" class="hidden px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition-all active:scale-95">
+                        🔄 ฝึกซ้ำเฉพาะข้อที่ผิดทันที (<span id="retry-now-count">0</span>)
                     </button>
-                    <button onclick="navigateTo('history')" class="px-6 py-3 rounded-2xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-200 font-medium text-sm transition-all active:scale-95">
-                        ดูคลังจุดอ่อน & ประวัติ
-                    </button>
-                    <button onclick="navigateTo('home')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm transition-all active:scale-95">
-                        กลับหน้าหลัก
+                    <button onclick="showDashboard()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm transition-all active:scale-95">
+                        กลับหน้าแดชบอร์ด
                     </button>
                 </div>
-            </div>
-        </section>
-
-        <!-- ================= VIEW 4: HISTORY & WEAK POINTS ================= -->
-        <section id="view-history" class="hidden w-full max-w-4xl animate-pop space-y-6">
-            <!-- Profile & Backup Bar -->
-            <div class="bg-navy-900 border border-slate-800 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <span>คลังจุดอ่อนและประวัติของ:</span>
-                        <span id="hist-profile-name" class="text-indigo-400"></span>
-                    </h2>
-                    <p class="text-xs text-slate-400">ข้อมูลถูกบันทึกไว้ในเบราว์เซอร์นี้อัตโนมัติ สามารถส่งออกไฟล์ JSON เพื่อย้ายไปเครื่องอื่นได้</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-200 text-xs font-medium transition-all flex items-center gap-1.5">
-                        <span>📤</span> ส่งออก JSON
-                    </button>
-                    <label class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-200 text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer">
-                        <span>📥</span> นำเข้า JSON
-                        <input type="file" accept=".json" class="hidden" onchange="importDataJSON(event)">
-                    </label>
-                    <button onclick="openProfileModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs font-medium transition-all">
-                        สลับ / จัดการบัญชี
-                    </button>
-                </div>
-            </div>
-
-            <!-- Permanent Weak Points Bank -->
-            <div class="bg-navy-900 border border-slate-800 rounded-3xl p-5 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div>
-                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                            <span>🎯</span> คลังจุดอ่อนสะสมถาวร
-                            <span id="bank-count-badge" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs tabular-nums">0 ข้อ</span>
-                        </h3>
-                        <p class="text-xs text-slate-400">สมการที่คุณเคยตอบผิดจะถูกรวมไว้ที่นี่ ไม่หายแม้ปิดเว็บ</p>
-                    </div>
-                    <button id="btn-fix-all-bank" onclick="startWeakMode()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:bg-slate-800 disabled:text-slate-500 text-white font-semibold text-xs sm:text-sm transition-all active:scale-95">
-                        ⚡ กดซ่อมทั้งหมดเลย
-                    </button>
-                </div>
-
-                <!-- Summary Badges -->
-                <div id="bank-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5 hidden">
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4">
-                        <h4 class="text-xs font-bold text-rose-300 mb-2.5">แม่ที่พลาดสะสมมากที่สุด</h4>
-                        <div id="bank-weak-tables" class="flex flex-wrap gap-1.5"></div>
-                    </div>
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4">
-                        <h4 class="text-xs font-bold text-amber-300 mb-2.5">ตัวคูณที่พลาดสะสมมากที่สุด</h4>
-                        <div id="bank-weak-mults" class="flex flex-wrap gap-1.5"></div>
-                    </div>
-                </div>
-
-                <!-- Weak Equations List -->
-                <div id="bank-empty" class="py-10 text-center text-slate-500 text-sm bg-navy-950/50 rounded-2xl border border-slate-800/70">
-                    🎉 ยังไม่มีจุดอ่อนสะสมในบัญชีนี้ เยี่ยมมาก!
-                </div>
-                <div id="bank-list-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 hidden"></div>
-            </div>
-
-            <!-- Training History -->
-            <div class="bg-navy-900 border border-slate-800 rounded-3xl p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <span>🕒</span> ประวัติการฝึกย้อนหลัง
-                    </h3>
-                    <span id="history-count-text" class="text-xs text-slate-400">0 รอบ</span>
-                </div>
-
-                <div id="history-empty" class="py-10 text-center text-slate-500 text-sm bg-navy-950/50 rounded-2xl border border-slate-800/70">
-                    ยังไม่มีประวัติการฝึก เริ่มฝึกรอบแรกได้เลย!
-                </div>
-                <div id="history-list" class="space-y-3"></div>
             </div>
         </section>
 
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="py-4 text-center text-xs text-slate-600 border-t border-slate-900">
-        ฝึกพิมพ์สูตรคูณ 2–25 • ข้อมูลบันทึกแบบออฟไลน์ (LocalStorage) บนอุปกรณ์นี้
-    </footer>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl text-sm font-medium text-white animate-pop"></div>
 
-    <!-- ================= PROFILE MODAL ================= -->
-    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="w-full max-w-md bg-navy-900 border border-slate-700 rounded-3xl p-6 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between mb-5">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <span>👤</span> จัดการบัญชีผู้ใช้
-                </h2>
-                <button id="btn-close-profile-modal" onclick="closeProfileModal()" class="w-8 h-8 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-                    ✕
-                </button>
-            </div>
-
-            <!-- Existing Profiles List -->
-            <div id="profiles-list-wrap" class="mb-5 hidden">
-                <label class="text-xs font-medium text-slate-400 block mb-2">เลือกบัญชีที่ต้องการใช้งาน</label>
-                <div id="profiles-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
-            </div>
-
-            <!-- Create New Profile -->
-            <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4 mb-4">
-                <h3 class="text-sm font-semibold text-white mb-3">สร้างบัญชีใหม่</h3>
-                <div class="space-y-3">
-                    <div>
-                        <label class="text-[11px] text-slate-400 block mb-1">ชื่อผู้ใช้ (เช่น บอล, ตั้ม, สอบตำรวจ)</label>
-                        <input type="text" id="new-profile-name" maxlength="20" placeholder="พิมพ์ชื่อผู้ใช้..." class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
-                    </div>
-                    <div>
-                        <label class="text-[11px] text-slate-400 block mb-1">รหัส PIN 4 หลัก (ไม่บังคับ - กันคนอื่นกดสลับ)</label>
-                        <input type="password" id="new-profile-pin" maxlength="4" inputmode="numeric" placeholder="เว้นว่างได้" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500 tabular-nums">
-                    </div>
-                    <button onclick="createProfile()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm transition-all">
-                        + สร้างและเริ่มใช้งาน
-                    </button>
-                </div>
-            </div>
-
-            <button onclick="quickGuestLogin()" class="w-full py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-slate-700 text-slate-300 text-xs font-medium transition-all">
-                ใช้งานด่วน (บัญชี "ผู้ฝึกทั่วไป")
-            </button>
-        </div>
-    </div>
-
-    <!-- ================= PIN VERIFY MODAL ================= -->
-    <div id="pin-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="w-full max-w-xs bg-navy-900 border border-slate-700 rounded-3xl p-6 text-center shadow-2xl animate-pop">
-            <h3 class="text-base font-bold text-white mb-1">กรอกรหัส PIN 4 หลัก</h3>
-            <p class="text-xs text-slate-400 mb-4" id="pin-modal-target"></p>
-            <input type="password" id="pin-verify-input" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full text-center text-2xl tracking-[0.5em] bg-navy-950 border border-slate-700 rounded-xl py-3 text-white mb-3 focus:outline-none focus:border-indigo-500 tabular-nums">
-            <p id="pin-error-msg" class="text-xs text-rose-400 mb-3 hidden">รหัส PIN ไม่ถูกต้อง</p>
-            <div class="flex gap-2">
-                <button onclick="closePinModal()" class="flex-1 py-2 rounded-xl bg-navy-850 text-slate-300 text-sm">ยกเลิก</button>
-                <button onclick="confirmPinSwitch()" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-sm">ตกลง</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden px-4 py-3 rounded-2xl bg-navy-900 border border-slate-700 shadow-2xl text-sm font-medium text-white animate-pop"></div>
-
-    <!-- ================= JAVASCRIPT ================= -->
     <script>
-        // ================= SAFE STORAGE KEY & STRUCTURE =================
-        const STORAGE_KEY = 'math_trainer_2_25_v1';
-        let appData = {
-            activeProfileId: null,
-            profiles: {} // id: { id, name, pin, settings, weakPoints, history }
-        };
+        // ================= STRICT localStorage KEYS =================
+        const ACCOUNTS_KEY = 'mt_accounts_v3';
+        const ACTIVE_USER_KEY = 'mt_active_user_v3';
+        const GUEST_SENTINEL = '__guest__';
 
-        // Trainer Runtime State
-        let selectedTables = new Set();
+        // In-memory state (never overwrites storage with empty object on load!)
+        let activeUserKey = null; // normalized username OR '__guest__'
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        // Session state
         let questions = [];
         let currentIndex = 0;
         let currentModeLabel = '';
@@ -589,19 +567,68 @@
         let totalAttempted = 0;
         let currentHasError = false;
         let sessionMistakes = {}; // "b x m" -> { base, mult, answer, wrongInputs:[], count }
-        let lastSessionMistakeList = [];
-        let pendingPinProfileId = null;
+        let lastMistakeList = [];
 
-        // Web Audio Context
-        let audioCtx = null;
+        // ================= SAFE STORAGE READ/WRITE =================
+        function readAccounts() {
+            try {
+                const raw = localStorage.getItem(ACCOUNTS_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+            } catch (err) {
+                console.warn('อ่านข้อมูลบัญชีไม่สำเร็จ:', err);
+                return {};
+            }
+        }
+
+        function writeAccounts(accountsObj) {
+            try {
+                localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accountsObj));
+                return true;
+            } catch (err) {
+                showToast('พื้นที่จัดเก็บเบราว์เซอร์เต็ม ไม่สามารถบันทึกได้', true);
+                return false;
+            }
+        }
+
+        function normalizeUsername(name) {
+            return String(name || '').trim().toLowerCase();
+        }
+
+        function isGuest() {
+            return activeUserKey === GUEST_SENTINEL;
+        }
+
+        function getActiveAccount() {
+            if (!activeUserKey || isGuest()) return null;
+            const accounts = readAccounts();
+            return accounts[activeUserKey] || null;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+        }
+
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl border shadow-2xl text-sm font-medium text-white animate-pop ${isError ? 'bg-rose-950/95 border-rose-500/50 text-rose-200' : 'bg-navy-900/95 border-indigo-500/50 text-white'}`;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+        }
+
+        // ================= AUDIO FEEDBACK =================
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-mute').textContent = soundEnabled ? '🔊' : '🔇';
+        }
 
         function playTone(type) {
-            const profile = getActiveProfile();
-            if (!profile || !profile.settings.sound) return;
+            if (!soundEnabled) return;
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
@@ -625,248 +652,319 @@
                     osc.start(now);
                     osc.stop(now + 0.2);
                 }
-            } catch (e) { /* Ignore audio errors */ }
+            } catch (e) {}
         }
 
-        // ================= LOCALSTORAGE HELPERS =================
-        function loadStorage() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed === 'object' && parsed.profiles && typeof parsed.profiles === 'object') {
-                        appData = parsed;
-                    }
-                }
-            } catch (e) {
-                console.warn('โหลดข้อมูลไม่สำเร็จ ใช้ค่าเริ่มต้น', e);
+        // ================= SCREEN SWITCHING =================
+        function setActiveScreen(name) {
+            stopTimer();
+            ['screen-auth', 'screen-dashboard', 'screen-trainer', 'screen-summary'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('header-timer').classList.add('hidden');
+            document.getElementById('header-timer').classList.remove('flex');
+            document.getElementById('header-user-area').classList.add('hidden');
+            document.getElementById('header-user-area').classList.remove('flex');
+
+            if (name === 'auth') {
+                document.getElementById('screen-auth').classList.remove('hidden');
+                renderSavedAccountChips();
+            } else if (name === 'dashboard') {
+                document.getElementById('screen-dashboard').classList.remove('hidden');
+                showHeaderUser();
+                renderDashboard();
+            } else if (name === 'trainer') {
+                document.getElementById('screen-trainer').classList.remove('hidden');
+                document.getElementById('header-timer').classList.remove('hidden');
+                document.getElementById('header-timer').classList.add('flex');
+                showHeaderUser();
+            } else if (name === 'summary') {
+                document.getElementById('screen-summary').classList.remove('hidden');
+                showHeaderUser();
             }
         }
 
-        function saveStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            } catch (e) {
-                showToast('พื้นที่จัดเก็บเบราว์เซอร์เต็ม ไม่สามารถบันทึกได้', true);
-            }
-        }
-
-        function getActiveProfile() {
-            if (!appData.activeProfileId || !appData.profiles[appData.activeProfileId]) return null;
-            const p = appData.profiles[appData.activeProfileId];
-            // Ensure schema integrity
-            if (!p.settings) p.settings = { autoCheck: true, includeOne: false, sound: true };
-            if (!p.weakPoints) p.weakPoints = {};
-            if (!Array.isArray(p.history)) p.history = [];
-            return p;
-        }
-
-        function showToast(msg, isError = false) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.className = `fixed bottom-5 right-5 z-[70] px-4 py-3 rounded-2xl border shadow-2xl text-sm font-medium text-white animate-pop ${isError ? 'bg-rose-900/95 border-rose-500/50' : 'bg-navy-900/95 border-indigo-500/50'}`;
-            t.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
-        }
-
-        // ================= PROFILE MANAGEMENT =================
-        function createProfileObject(name, pin = '') {
-            const id = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-            return {
-                id,
-                name: name.trim(),
-                pin: pin.trim(),
-                settings: { autoCheck: true, includeOne: false, sound: true },
-                weakPoints: {}, // key "bxm" -> { base, mult, answer, count, lastWrong, wrongInputs: [] }
-                history: []     // newest first
-            };
-        }
-
-        function createProfile() {
-            const nameInput = document.getElementById('new-profile-name');
-            const pinInput = document.getElementById('new-profile-pin');
-            const name = nameInput.value.trim();
-            const pin = pinInput.value.trim();
-            if (!name) {
-                showToast('กรุณากรอกชื่อผู้ใช้ก่อนครับ', true);
-                nameInput.focus();
-                return;
-            }
-            if (pin && !/^\d{4}$/.test(pin)) {
-                showToast('รหัส PIN ต้องเป็นตัวเลข 4 หลัก หรือเว้นว่างไว้ครับ', true);
-                pinInput.focus();
-                return;
-            }
-            const p = createProfileObject(name, pin);
-            appData.profiles[p.id] = p;
-            appData.activeProfileId = p.id;
-            saveStorage();
-            nameInput.value = '';
-            pinInput.value = '';
-            closeProfileModal();
-            syncUIWithProfile();
-            showToast(`สร้างบัญชี "${p.name}" เรียบร้อยแล้ว`);
-        }
-
-        function quickGuestLogin() {
-            const existing = Object.values(appData.profiles).find(p => p.name === 'ผู้ฝึกทั่วไป');
-            if (existing) {
-                appData.activeProfileId = existing.id;
+        function showHeaderUser() {
+            const area = document.getElementById('header-user-area');
+            area.classList.remove('hidden');
+            area.classList.add('flex');
+            if (isGuest()) {
+                document.getElementById('header-user-icon').textContent = '⚡';
+                document.getElementById('header-user-name').textContent = 'โหมดด่วน (Guest)';
             } else {
-                const p = createProfileObject('ผู้ฝึกทั่วไป', '');
-                appData.profiles[p.id] = p;
-                appData.activeProfileId = p.id;
-            }
-            saveStorage();
-            closeProfileModal();
-            syncUIWithProfile();
-            showToast('เข้าใช้งานบัญชี "ผู้ฝึกทั่วไป" แล้ว');
-        }
-
-        function requestSwitchProfile(id) {
-            const target = appData.profiles[id];
-            if (!target) return;
-            if (target.pin && id !== appData.activeProfileId) {
-                pendingPinProfileId = id;
-                document.getElementById('pin-modal-target').textContent = `บัญชี: ${target.name}`;
-                document.getElementById('pin-verify-input').value = '';
-                document.getElementById('pin-error-msg').classList.add('hidden');
-                document.getElementById('pin-modal').classList.remove('hidden');
-                document.getElementById('pin-modal').classList.add('flex');
-                setTimeout(() => document.getElementById('pin-verify-input').focus(), 100);
-            } else {
-                appData.activeProfileId = id;
-                saveStorage();
-                closeProfileModal();
-                syncUIWithProfile();
-                showToast(`สลับไปยังบัญชี "${target.name}" แล้ว`);
+                const acc = getActiveAccount();
+                document.getElementById('header-user-icon').textContent = '👤';
+                document.getElementById('header-user-name').textContent = acc ? acc.displayName : 'ผู้ใช้';
             }
         }
 
-        function confirmPinSwitch() {
-            const input = document.getElementById('pin-verify-input').value.trim();
-            const target = appData.profiles[pendingPinProfileId];
-            if (target && input === target.pin) {
-                appData.activeProfileId = pendingPinProfileId;
-                saveStorage();
-                closePinModal();
-                closeProfileModal();
-                syncUIWithProfile();
-                showToast(`สลับไปยังบัญชี "${target.name}" แล้ว`);
-            } else {
-                document.getElementById('pin-error-msg').classList.remove('hidden');
-            }
+        function handleLogoClick() {
+            if (!activeUserKey) setActiveScreen('auth');
+            else showDashboard();
         }
 
-        function closePinModal() {
-            document.getElementById('pin-modal').classList.add('hidden');
-            document.getElementById('pin-modal').classList.remove('flex');
-            pendingPinProfileId = null;
+        function showDashboard() {
+            setActiveScreen('dashboard');
         }
 
-        function deleteProfile(id, event) {
-            event.stopPropagation();
-            const target = appData.profiles[id];
-            if (!target) return;
-            delete appData.profiles[id];
-            if (appData.activeProfileId === id) {
-                const remaining = Object.keys(appData.profiles);
-                appData.activeProfileId = remaining.length > 0 ? remaining[0] : null;
-            }
-            saveStorage();
-            renderProfilesList();
-            syncUIWithProfile();
-            showToast(`ลบบัญชี "${target.name}" แล้ว`);
-        }
+        // ================= 3-BLOCK AUTH LOGIC =================
+        function renderSavedAccountChips() {
+            const accounts = readAccounts();
+            const keys = Object.keys(accounts);
+            const wrap = document.getElementById('saved-accounts-wrap');
+            const chips = document.getElementById('saved-accounts-chips');
 
-        function openProfileModal() {
-            renderProfilesList();
-            const closeBtn = document.getElementById('btn-close-profile-modal');
-            closeBtn.classList.toggle('hidden', !getActiveProfile());
-            document.getElementById('profile-modal').classList.remove('hidden');
-            document.getElementById('profile-modal').classList.add('flex');
-        }
-
-        function closeProfileModal() {
-            if (!getActiveProfile()) return; // Must have a profile
-            document.getElementById('profile-modal').classList.add('hidden');
-            document.getElementById('profile-modal').classList.remove('flex');
-        }
-
-        function renderProfilesList() {
-            const list = Object.values(appData.profiles);
-            const wrap = document.getElementById('profiles-list-wrap');
-            const container = document.getElementById('profiles-list');
-            if (list.length === 0) {
+            if (keys.length === 0) {
                 wrap.classList.add('hidden');
                 return;
             }
             wrap.classList.remove('hidden');
-            container.innerHTML = list.map(p => {
-                const isActive = p.id === appData.activeProfileId;
-                const weakCount = Object.keys(p.weakPoints || {}).length;
-                return `
-                    <div onclick="requestSwitchProfile('${p.id}')" class="flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${isActive ? 'bg-indigo-600/20 border-indigo-500/60' : 'bg-navy-950/70 border-slate-800 hover:border-slate-600'}">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
-                                ${escapeHtml(p.name.charAt(0).toUpperCase())}
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-sm font-semibold text-white truncate flex items-center gap-1.5">
-                                    ${escapeHtml(p.name)}
-                                    ${p.pin ? '<span class="text-[10px] text-amber-400">🔒</span>' : ''}
-                                    ${isActive ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200">ใช้งานอยู่</span>' : ''}
-                                </p>
-                                <p class="text-[11px] text-slate-400">ประวัติ ${(p.history || []).length} รอบ • จุดอ่อน ${weakCount} ข้อ</p>
-                            </div>
-                        </div>
-                        <button onclick="deleteProfile('${p.id}', event)" title="ลบบัญชีนี้" class="px-2 py-1 rounded-lg text-xs text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
-                            ลบ
-                        </button>
-                    </div>
-                `;
+            chips.innerHTML = keys.map(k => {
+                const acc = accounts[k];
+                return `<button type="button" onclick="selectSavedUsername('${escapeHtml(acc.displayName)}')" class="px-2.5 py-1 rounded-lg bg-navy-950 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400 text-xs text-slate-200 transition-colors">
+                    👤 ${escapeHtml(acc.displayName)}
+                </button>`;
             }).join('');
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+        function selectSavedUsername(displayName) {
+            document.getElementById('login-username').value = displayName;
+            document.getElementById('login-pin').value = '';
+            document.getElementById('login-pin').focus();
+            document.getElementById('login-error').classList.add('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const errBox = document.getElementById('login-error');
+            errBox.classList.add('hidden');
+
+            const rawName = document.getElementById('login-username').value;
+            const norm = normalizeUsername(rawName);
+            const pin = document.getElementById('login-pin').value.trim();
+
+            if (!norm) {
+                errBox.textContent = 'กรุณากรอกชื่อผู้ใช้ครับ';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const accounts = readAccounts();
+            const acc = accounts[norm];
+            if (!acc) {
+                errBox.textContent = 'ไม่พบชื่อผู้ใช้นี้ในเครื่อง กรุณาตรวจสอบอีกครั้ง หรือไปที่ช่อง "สมัครสมาชิกใหม่" (ล็อกที่ 2)';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (acc.pin !== pin) {
+                errBox.textContent = 'รหัส PIN 4 หลักไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+                errBox.classList.remove('hidden');
+                document.getElementById('login-pin').value = '';
+                document.getElementById('login-pin').focus();
+                return;
+            }
+
+            activeUserKey = norm;
+            localStorage.setItem(ACTIVE_USER_KEY, norm);
+            document.getElementById('login-pin').value = '';
+            showToast(`เข้าสู่ระบบสำเร็จ ยินดีต้อนรับ "${acc.displayName}"`);
+            setActiveScreen('dashboard');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const errBox = document.getElementById('reg-error');
+            errBox.classList.add('hidden');
+
+            const rawName = document.getElementById('reg-username').value.trim();
+            const norm = normalizeUsername(rawName);
+            const pin = document.getElementById('reg-pin').value.trim();
+            const pinConfirm = document.getElementById('reg-pin-confirm').value.trim();
+
+            if (!norm) {
+                errBox.textContent = 'กรุณาตั้งชื่อผู้ใช้ก่อนครับ';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!/^\d{4}$/.test(pin)) {
+                errBox.textContent = 'กรุณาตั้งรหัส PIN เป็นตัวเลข 4 หลักเท่านั้น (เช่น 1234)';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            if (pin !== pinConfirm) {
+                errBox.textContent = 'รหัส PIN ทั้งสองช่องไม่ตรงกันครับ';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            // STRICT DUPLICATE CHECK: NEVER OVERWRITE EXISTING ACCOUNT
+            const accounts = readAccounts();
+            if (Object.prototype.hasOwnProperty.call(accounts, norm)) {
+                errBox.textContent = 'ชื่อผู้ใช้นี้ถูกใช้ไปแล้ว กรุณาเลือกชื่ออื่น หรือไปที่ช่องเข้าสู่ระบบ';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            accounts[norm] = {
+                displayName: rawName,
+                pin,
+                createdAt: new Date().toISOString(),
+                sessions: [],
+                weakTables: {},
+                weakMultipliers: {},
+                wrongItems: {}
+            };
+
+            if (!writeAccounts(accounts)) return;
+            activeUserKey = norm;
+            localStorage.setItem(ACTIVE_USER_KEY, norm);
+
+            document.getElementById('reg-username').value = '';
+            document.getElementById('reg-pin').value = '';
+            document.getElementById('reg-pin-confirm').value = '';
+            showToast(`สมัครบัญชี "${rawName}" เรียบร้อยแล้ว!`);
+            setActiveScreen('dashboard');
+        }
+
+        function enterGuestMode() {
+            activeUserKey = GUEST_SENTINEL;
+            localStorage.setItem(ACTIVE_USER_KEY, GUEST_SENTINEL);
+            showToast('เข้าสู่โหมดด่วน (ไม่บันทึกประวัติถาวร)');
+            setActiveScreen('dashboard');
+        }
+
+        function logoutToAuth() {
+            activeUserKey = null;
+            localStorage.removeItem(ACTIVE_USER_KEY);
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('reg-error').classList.add('hidden');
+            setActiveScreen('auth');
+            showToast('ออกจากระบบแล้ว (ข้อมูลที่บันทึกไว้ยังอยู่ครบ)');
+        }
+
+        // ================= DASHBOARD RENDER =================
+        function initRangeSelects() {
+            const s = document.getElementById('sel-start');
+            const e = document.getElementById('sel-end');
+            s.innerHTML = '';
+            e.innerHTML = '';
+            for (let i = 2; i <= 25; i++) {
+                s.add(new Option(`แม่ ${i}`, i));
+                e.add(new Option(`แม่ ${i}`, i));
+            }
+            s.value = 2;
+            e.value = 25;
+        }
+
+        function quickRange(start, end) {
+            document.getElementById('sel-start').value = start;
+            document.getElementById('sel-end').value = end;
+        }
+
+        function renderDashboard() {
+            const guest = isGuest();
+            document.getElementById('guest-banner').classList.toggle('hidden', !guest);
+            document.getElementById('account-stats-section').classList.toggle('hidden', guest);
+
+            if (guest) {
+                document.getElementById('dash-weak-count').textContent = '0';
+                document.getElementById('btn-retry-weak-bank').disabled = true;
+                return;
+            }
+
+            const acc = getActiveAccount();
+            if (!acc) {
+                logoutToAuth();
+                return;
+            }
+
+            document.getElementById('dash-display-name').textContent = acc.displayName;
+            const wrongEntries = Object.values(acc.wrongItems || {});
+            document.getElementById('dash-weak-count').textContent = wrongEntries.length;
+            document.getElementById('btn-retry-weak-bank').disabled = wrongEntries.length === 0;
+
+            // Weak tables & multipliers
+            const weakTablesArr = Object.entries(acc.weakTables || {}).sort((a, b) => b[1] - a[1]);
+            const weakMultsArr = Object.entries(acc.weakMultipliers || {}).sort((a, b) => b[1] - a[1]);
+            const hasWeak = weakTablesArr.length > 0 || weakMultsArr.length > 0;
+            document.getElementById('dash-weak-empty').classList.toggle('hidden', hasWeak);
+            document.getElementById('dash-weak-content').classList.toggle('hidden', !hasWeak);
+
+            if (hasWeak) {
+                document.getElementById('dash-weak-tables').innerHTML = weakTablesArr
+                    .map(([t, c]) => `<span class="px-3 py-1 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-semibold tabular-nums">แม่ ${t} (${c} ครั้ง)</span>`).join('');
+                document.getElementById('dash-weak-mults').innerHTML = weakMultsArr
+                    .map(([m, c]) => `<span class="px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-semibold tabular-nums">×${m} (${c} ครั้ง)</span>`).join('');
+            }
+
+            // History table
+            const sessions = acc.sessions || [];
+            document.getElementById('dash-history-count').textContent = `${sessions.length} รอบ`;
+            document.getElementById('dash-history-empty').classList.toggle('hidden', sessions.length > 0);
+            document.getElementById('dash-history-table-wrap').classList.toggle('hidden', sessions.length === 0);
+
+            document.getElementById('dash-history-tbody').innerHTML = sessions.map((s, idx) => `
+                <tr class="hover:bg-navy-850/60 transition-colors">
+                    <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${escapeHtml(s.date)}</td>
+                    <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">${escapeHtml(s.mode)}</td>
+                    <td class="py-3 px-4 text-center tabular-nums text-slate-200">${formatTime(s.totalTimeSec)}</td>
+                    <td class="py-3 px-4 text-center tabular-nums font-bold text-emerald-400">${s.accuracy}%</td>
+                    <td class="py-3 px-4 text-center tabular-nums font-bold ${s.wrong > 0 ? 'text-rose-400' : 'text-emerald-400'}">${s.wrong}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button onclick="deleteSession(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-300 text-xs transition-colors">ลบ</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteSession(idx) {
+            if (isGuest()) return;
+            const accounts = readAccounts();
+            const acc = accounts[activeUserKey];
+            if (!acc || !acc.sessions) return;
+            acc.sessions.splice(idx, 1);
+            writeAccounts(accounts);
+            renderDashboard();
+            showToast('ลบประวัติรอบนี้แล้ว');
         }
 
         // ================= EXPORT / IMPORT JSON =================
-        function exportDataJSON() {
-            const p = getActiveProfile();
-            if (!p) return;
-            const payload = { exportedAt: new Date().toISOString(), profile: p };
+        function exportAccountJSON() {
+            const acc = getActiveAccount();
+            if (!acc) return;
+            const payload = { version: 3, exportedAt: new Date().toISOString(), account: acc };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `สูตรคูณ-${p.name}-${new Date().toISOString().slice(0,10)}.json`;
+            a.download = `สูตรคูณ-${acc.displayName}-${new Date().toISOString().slice(0,10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('ส่งออกไฟล์สำรองข้อมูลเรียบร้อยแล้ว');
         }
 
-        function importDataJSON(event) {
+        function importAccountJSON(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    const incoming = parsed.profile || parsed;
-                    if (!incoming || !incoming.name || typeof incoming.weakPoints !== 'object') {
+                    const incoming = parsed.account || parsed;
+                    if (!incoming || !incoming.displayName || !Array.isArray(incoming.sessions)) {
                         throw new Error('โครงสร้างไฟล์ไม่ถูกต้อง');
                     }
-                    const newId = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-                    incoming.id = newId;
-                    appData.profiles[newId] = incoming;
-                    appData.activeProfileId = newId;
-                    saveStorage();
-                    syncUIWithProfile();
-                    renderHistoryAndBank();
-                    showToast(`นำเข้าบัญชี "${incoming.name}" สำเร็จแล้ว!`);
+                    const accounts = readAccounts();
+                    const norm = normalizeUsername(incoming.displayName);
+                    accounts[norm] = incoming;
+                    writeAccounts(accounts);
+                    activeUserKey = norm;
+                    localStorage.setItem(ACTIVE_USER_KEY, norm);
+                    renderDashboard();
+                    showToast(`นำเข้าข้อมูลบัญชี "${incoming.displayName}" สำเร็จ!`);
                 } catch (err) {
                     showToast('ไฟล์ JSON ไม่ถูกต้อง หรือเสียหายครับ', true);
                 }
@@ -875,177 +973,43 @@
             event.target.value = '';
         }
 
-        // ================= NAVIGATION & UI SYNC =================
-        function navigateTo(view) {
-            stopTimer();
-            document.getElementById('view-home').classList.add('hidden');
-            document.getElementById('view-trainer').classList.add('hidden');
-            document.getElementById('view-summary').classList.add('hidden');
-            document.getElementById('view-history').classList.add('hidden');
-            document.getElementById('header-timer').classList.add('hidden');
-            document.getElementById('header-timer').classList.remove('flex');
-
-            const navHome = document.getElementById('nav-home');
-            const navHist = document.getElementById('nav-history');
-            navHome.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white';
-            navHist.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white flex items-center gap-1.5';
-
-            if (view === 'home') {
-                document.getElementById('view-home').classList.remove('hidden');
-                navHome.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-indigo-600 text-white';
-                syncUIWithProfile();
-            } else if (view === 'trainer') {
-                document.getElementById('view-trainer').classList.remove('hidden');
-                document.getElementById('header-timer').classList.remove('hidden');
-                document.getElementById('header-timer').classList.add('flex');
-            } else if (view === 'summary') {
-                document.getElementById('view-summary').classList.remove('hidden');
-            } else if (view === 'history') {
-                document.getElementById('view-history').classList.remove('hidden');
-                navHist.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-indigo-600 text-white flex items-center gap-1.5';
-                renderHistoryAndBank();
-            }
-        }
-
-        function syncUIWithProfile() {
-            const p = getActiveProfile();
-            if (!p) {
-                document.getElementById('header-profile-name').textContent = 'ยังไม่ได้เลือก';
-                document.getElementById('header-avatar').textContent = '?';
-                return;
-            }
-            document.getElementById('header-profile-name').textContent = p.name;
-            document.getElementById('header-avatar').textContent = p.name.charAt(0).toUpperCase();
-
-            // Settings
-            document.getElementById('opt-auto-check').checked = !!p.settings.autoCheck;
-            document.getElementById('opt-include-one').checked = !!p.settings.includeOne;
-            document.getElementById('opt-sound').checked = p.settings.sound !== false;
-
-            const perTable = p.settings.includeOne ? 12 : 11;
-            const totalFull = perTable * 24;
-            document.getElementById('full-mode-desc').textContent = `พิมพ์ทีละ ${perTable} ข้อต่อแม่ (×${p.settings.includeOne ? 1 : 2} ถึง ×12) รวม ${totalFull} ข้อ แล้วข้ามไปแม่ถัดไปอัตโนมัติ`;
-
-            // Weak counts
-            const weakCount = Object.keys(p.weakPoints || {}).length;
-            document.getElementById('home-weak-count').textContent = `${weakCount} ข้อ`;
-            document.getElementById('btn-start-weak').disabled = weakCount === 0;
-            const badge = document.getElementById('nav-weak-badge');
-            badge.textContent = weakCount;
-            badge.classList.toggle('hidden', weakCount === 0);
-
-            updateCustomTableCounts();
-        }
-
-        function saveSettings() {
-            const p = getActiveProfile();
-            if (!p) return;
-            p.settings.autoCheck = document.getElementById('opt-auto-check').checked;
-            p.settings.includeOne = document.getElementById('opt-include-one').checked;
-            p.settings.sound = document.getElementById('opt-sound').checked;
-            saveStorage();
-            syncUIWithProfile();
-        }
-
-        // ================= TABLE SELECTOR GRID =================
-        function buildTableSelector() {
-            const grid = document.getElementById('table-selector-grid');
-            grid.innerHTML = '';
-            for (let b = 2; b <= 25; b++) {
-                const btn = document.createElement('button');
-                btn.id = `sel-tbl-${b}`;
-                btn.textContent = b;
-                btn.className = 'py-2 rounded-xl text-sm font-semibold tabular-nums border transition-all bg-navy-950 border-slate-800 text-slate-400 hover:border-indigo-500/50';
-                btn.onclick = () => toggleTableSelection(b);
-                grid.appendChild(btn);
-            }
-        }
-
-        function toggleTableSelection(b) {
-            if (selectedTables.has(b)) selectedTables.delete(b);
-            else selectedTables.add(b);
-            renderSelectedTablesUI();
-        }
-
-        function selectPresetRange(start, end) {
-            selectedTables.clear();
-            for (let i = start; i <= end; i++) selectedTables.add(i);
-            renderSelectedTablesUI();
-        }
-
-        function clearSelectedTables() {
-            selectedTables.clear();
-            renderSelectedTablesUI();
-        }
-
-        function renderSelectedTablesUI() {
-            for (let b = 2; b <= 25; b++) {
-                const btn = document.getElementById(`sel-tbl-${b}`);
-                if (selectedTables.has(b)) {
-                    btn.className = 'py-2 rounded-xl text-sm font-bold tabular-nums border transition-all bg-indigo-600 border-indigo-400 text-white shadow-sm shadow-indigo-500/30';
-                } else {
-                    btn.className = 'py-2 rounded-xl text-sm font-semibold tabular-nums border transition-all bg-navy-950 border-slate-800 text-slate-400 hover:border-indigo-500/50';
-                }
-            }
-            updateCustomTableCounts();
-        }
-
-        function updateCustomTableCounts() {
-            const p = getActiveProfile();
-            const perTable = p && p.settings.includeOne ? 12 : 11;
-            const c = selectedTables.size;
-            document.getElementById('selected-tables-count').textContent = c;
-            document.getElementById('selected-questions-count').textContent = c * perTable;
-            document.getElementById('btn-start-custom').disabled = c === 0;
-        }
-
-        // ================= START QUIZ MODES =================
-        function buildQuestionsForTables(tablesArr, includeOne) {
-            const startMult = includeOne ? 1 : 2;
+        // ================= TRAINER ENGINE =================
+        function buildSequentialQuestions(startBase, endBase) {
             const list = [];
-            tablesArr.sort((a, b) => a - b).forEach(base => {
-                for (let mult = startMult; mult <= 12; mult++) {
-                    list.push({ base, mult, answer: base * mult });
+            for (let b = startBase; b <= endBase; b++) {
+                for (let m = 2; m <= 12; m++) {
+                    list.push({ base: b, mult: m, answer: b * m });
                 }
-            });
+            }
             return list;
         }
 
-        function startFullMode() {
-            const p = getActiveProfile();
-            if (!p) { openProfileModal(); return; }
-            const all = [];
-            for (let b = 2; b <= 25; b++) all.push(b);
-            currentModeLabel = 'เรียงครบแม่ 2–25';
-            beginSession(buildQuestionsForTables(all, p.settings.includeOne));
+        function startFullSequential() {
+            currentModeLabel = 'เรียงแม่ 2–25';
+            beginSession(buildSequentialQuestions(2, 25));
         }
 
-        function startCustomMode() {
-            const p = getActiveProfile();
-            if (!p) { openProfileModal(); return; }
-            if (selectedTables.size === 0) return;
-            const arr = Array.from(selectedTables).sort((a, b) => a - b);
-            currentModeLabel = `เลือกแม่เอง (${arr.join(', ')})`;
-            beginSession(buildQuestionsForTables(arr, p.settings.includeOne));
+        function startCustomRange() {
+            let s = parseInt(document.getElementById('sel-start').value, 10);
+            let e = parseInt(document.getElementById('sel-end').value, 10);
+            if (s > e) [s, e] = [e, s];
+            currentModeLabel = s === e ? `เฉพาะแม่ ${s}` : `แม่ ${s}–${e}`;
+            beginSession(buildSequentialQuestions(s, e));
         }
 
-        function startWeakMode() {
-            const p = getActiveProfile();
-            if (!p) { openProfileModal(); return; }
-            const weakEntries = Object.values(p.weakPoints || {});
-            if (weakEntries.length === 0) {
-                showToast('ไม่มีข้อที่รอซ่อมในคลังจุดอ่อนครับ');
-                return;
-            }
-            weakEntries.sort((a, b) => b.count - a.count || a.base - b.base || a.mult - b.mult);
-            currentModeLabel = `ซ่อมจุดอ่อน (${weakEntries.length} ข้อ)`;
-            beginSession(weakEntries.map(w => ({ base: w.base, mult: w.mult, answer: w.answer })));
+        function startWeakBankMode() {
+            const acc = getActiveAccount();
+            if (!acc) return;
+            const list = Object.values(acc.wrongItems || {}).sort((a, b) => b.count - a.count || a.base - b.base || a.mult - b.mult);
+            if (list.length === 0) return;
+            currentModeLabel = `ซ่อมจุดอ่อน (${list.length} ข้อ)`;
+            beginSession(list.map(item => ({ base: item.base, mult: item.mult, answer: item.answer })));
         }
 
-        function retryLastSessionMistakes() {
-            if (lastSessionMistakeList.length === 0) return;
-            currentModeLabel = `ฝึกซ้ำข้อที่ผิด (${lastSessionMistakeList.length} ข้อ)`;
-            beginSession(lastSessionMistakeList.map(m => ({ base: m.base, mult: m.mult, answer: m.answer })));
+        function retrySessionMistakes() {
+            if (lastMistakeList.length === 0) return;
+            currentModeLabel = `ฝึกซ้ำข้อที่ผิด (${lastMistakeList.length} ข้อ)`;
+            beginSession(lastMistakeList.map(item => ({ base: item.base, mult: item.mult, answer: item.answer })));
         }
 
         function beginSession(qList) {
@@ -1056,12 +1020,11 @@
             sessionMistakes = {};
             currentHasError = false;
 
-            navigateTo('trainer');
+            setActiveScreen('trainer');
             startTimer();
             renderQuestion();
         }
 
-        // ================= TIMER =================
         function formatTime(sec) {
             const m = Math.floor(sec / 60).toString().padStart(2, '0');
             const s = (sec % 60).toString().padStart(2, '0');
@@ -1075,8 +1038,6 @@
             timerInterval = setInterval(() => {
                 const sec = Math.floor((Date.now() - sessionStartTime) / 1000);
                 document.getElementById('timer-display').textContent = formatTime(sec);
-                const avg = totalAttempted > 0 ? (sec / totalAttempted).toFixed(1) : '0.0';
-                document.getElementById('tr-avg').textContent = `${avg}s`;
             }, 400);
         }
 
@@ -1087,13 +1048,11 @@
             }
         }
 
-        // ================= TRAINER CORE =================
         function renderQuestion() {
             if (currentIndex >= questions.length) {
                 finishSession();
                 return;
             }
-            const p = getActiveProfile();
             const q = questions[currentIndex];
             currentHasError = false;
 
@@ -1103,23 +1062,18 @@
             document.getElementById('tr-wrong').textContent = Math.max(0, totalAttempted - firstTryCorrect);
             document.getElementById('tr-progress-bar').style.width = `${(currentIndex / questions.length) * 100}%`;
 
-            document.getElementById('tr-mode-badge').textContent = `แม่ ${q.base}`;
-            const key = `${q.base}x${q.mult}`;
-            const isWeak = p && p.weakPoints && !!p.weakPoints[key];
-            document.getElementById('tr-weak-indicator').classList.toggle('hidden', !isWeak);
+            document.getElementById('tr-table-indicator').textContent = `แม่ ${q.base} • ข้อ ${q.mult - 1}/11`;
+            document.getElementById('tr-mode-pill').textContent = currentModeLabel;
 
-            // Multiplier pills if normal sequential mode
+            // Multiplier pills (x2..x12)
             const pills = document.getElementById('tr-pills');
             pills.innerHTML = '';
-            const startM = p && p.settings.includeOne ? 1 : 2;
-            for (let m = startM; m <= 12; m++) {
+            for (let m = 2; m <= 12; m++) {
                 const span = document.createElement('span');
                 span.textContent = `×${m}`;
-                if (m === q.mult) {
-                    span.className = 'px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/40';
-                } else {
-                    span.className = 'px-2 py-0.5 rounded-lg text-[11px] bg-navy-950 text-slate-500 border border-slate-800';
-                }
+                span.className = (m === q.mult)
+                    ? 'px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/40'
+                    : 'px-2 py-0.5 rounded-lg text-[11px] bg-navy-950 text-slate-500 border border-slate-800';
                 pills.appendChild(span);
             }
 
@@ -1130,50 +1084,21 @@
             inp.value = '';
             inp.className = 'w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-navy-950 border-2 border-slate-700 text-white placeholder:text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 transition-all';
 
+            const autoCheck = document.getElementById('opt-auto-check').checked;
             const fb = document.getElementById('tr-feedback');
-            fb.textContent = p && p.settings.autoCheck ? 'พิมพ์คำตอบได้เลย (ตรวจอัตโนมัติ)' : 'พิมพ์คำตอบแล้วกด Enter';
+            fb.textContent = autoCheck ? 'พิมพ์คำตอบได้เลย (ตรวจอัตโนมัติ)' : 'พิมพ์คำตอบแล้วกด Enter';
             fb.className = 'text-sm font-medium text-slate-500';
-
             inp.focus();
         }
 
-        function recordErrorToBankAndSession(q, wrongVal) {
+        function recordSessionMistake(q, wrongVal) {
             const key = `${q.base}x${q.mult}`;
-            // Session mistakes
             if (!sessionMistakes[key]) {
                 sessionMistakes[key] = { base: q.base, mult: q.mult, answer: q.answer, wrongInputs: [], count: 0 };
             }
             sessionMistakes[key].count++;
             if (!sessionMistakes[key].wrongInputs.includes(wrongVal)) {
                 sessionMistakes[key].wrongInputs.push(wrongVal);
-            }
-
-            // Permanent weakPoints bank
-            const p = getActiveProfile();
-            if (p) {
-                if (!p.weakPoints[key]) {
-                    p.weakPoints[key] = { base: q.base, mult: q.mult, answer: q.answer, count: 0, wrongInputs: [], lastWrong: Date.now() };
-                }
-                p.weakPoints[key].count++;
-                p.weakPoints[key].lastWrong = Date.now();
-                if (!p.weakPoints[key].wrongInputs.includes(wrongVal)) {
-                    p.weakPoints[key].wrongInputs.push(wrongVal);
-                }
-                saveStorage();
-            }
-        }
-
-        function markWeakResolvedIfFixed(q) {
-            const p = getActiveProfile();
-            if (!p) return;
-            const key = `${q.base}x${q.mult}`;
-            if (p.weakPoints && p.weakPoints[key] && !currentHasError) {
-                // Decrease count; remove when cleared
-                p.weakPoints[key].count = Math.max(0, p.weakPoints[key].count - 1);
-                if (p.weakPoints[key].count === 0) {
-                    delete p.weakPoints[key];
-                }
-                saveStorage();
             }
         }
 
@@ -1183,16 +1108,15 @@
             const raw = inp.value.trim();
             if (raw === '') return;
 
-            const userVal = parseInt(raw, 10);
+            const val = parseInt(raw, 10);
             const q = questions[currentIndex];
 
-            if (userVal === q.answer) {
+            if (val === q.answer) {
                 playTone('correct');
                 if (!currentHasError) firstTryCorrect++;
                 totalAttempted++;
-                markWeakResolvedIfFixed(q);
 
-                inp.className = 'w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500 text-emerald-300 transition-all animate-flash-green';
+                inp.className = 'w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500 text-emerald-300 transition-all';
                 const fb = document.getElementById('tr-feedback');
                 fb.textContent = 'ถูกต้อง! ✓';
                 fb.className = 'text-sm font-bold text-emerald-400';
@@ -1202,16 +1126,16 @@
             } else {
                 playTone('wrong');
                 currentHasError = true;
-                recordErrorToBankAndSession(q, raw);
+                recordSessionMistake(q, raw);
 
                 const card = document.getElementById('trainer-card');
                 card.classList.remove('animate-shake');
                 void card.offsetWidth;
                 card.classList.add('animate-shake');
 
-                inp.className = 'w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-rose-500/15 border-2 border-rose-500 text-rose-300 focus:outline-none transition-all';
+                inp.className = 'w-full text-center text-4xl sm:text-5xl font-bold tabular-nums py-3.5 px-4 rounded-2xl bg-rose-500/15 border-2 border-rose-500 text-rose-300 transition-all';
                 const fb = document.getElementById('tr-feedback');
-                fb.innerHTML = `ยังไม่ถูก! <span class="text-white ml-1">${q.base} × ${q.mult} = <strong class="text-emerald-400 text-base">${q.answer}</strong></span> (พิมพ์แก้ให้ถูกเพื่อไปต่อ)`;
+                fb.innerHTML = `ยังไม่ถูก! <span class="text-white ml-1">${q.base} × ${q.mult} = <strong class="text-emerald-400 text-base">${q.answer}</strong></span> (พิมพ์แก้เพื่อไปต่อ)`;
                 fb.className = 'text-sm font-medium text-rose-400';
 
                 inp.value = '';
@@ -1225,14 +1149,13 @@
             const q = questions[currentIndex];
             currentHasError = true;
             totalAttempted++;
-            recordErrorToBankAndSession(q, 'ข้าม');
+            recordSessionMistake(q, 'ข้าม');
             currentIndex++;
             renderQuestion();
         }
 
         document.getElementById('answer-input').addEventListener('input', () => {
-            const p = getActiveProfile();
-            if (!p || !p.settings.autoCheck || currentIndex >= questions.length) return;
+            if (!document.getElementById('opt-auto-check').checked || currentIndex >= questions.length) return;
             const q = questions[currentIndex];
             const val = document.getElementById('answer-input').value.trim();
             if (val.length >= String(q.answer).length) {
@@ -1247,36 +1170,60 @@
             }
         });
 
-        // ================= FINISH & SUMMARY =================
+        // ================= FINISH SESSION & PERSIST =================
         function finishSession() {
             stopTimer();
             const totalTimeSec = Math.max(1, Math.floor((Date.now() - sessionStartTime) / 1000));
-            const attempted = totalAttempted;
-            const wrongCount = Math.max(0, attempted - firstTryCorrect);
-            const accuracy = attempted > 0 ? Math.round((firstTryCorrect / attempted) * 100) : 0;
-            const avgSec = attempted > 0 ? (totalTimeSec / attempted).toFixed(1) : '0.0';
+            const wrongCount = Math.max(0, totalAttempted - firstTryCorrect);
+            const accuracy = totalAttempted > 0 ? Math.round((firstTryCorrect / totalAttempted) * 100) : 0;
+            const avgSec = totalAttempted > 0 ? (totalTimeSec / totalAttempted).toFixed(1) : '0.0';
             const mistakesArr = Object.values(sessionMistakes).sort((a, b) => b.count - a.count || a.base - b.base || a.mult - b.mult);
-            lastSessionMistakeList = mistakesArr;
+            lastMistakeList = mistakesArr;
 
-            const p = getActiveProfile();
-            if (p && (attempted > 0 || mistakesArr.length > 0)) {
-                p.history.unshift({
-                    id: 'h_' + Date.now(),
-                    date: new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }),
-                    mode: currentModeLabel,
-                    totalTimeSec,
-                    avgSec,
-                    accuracy,
-                    correct: firstTryCorrect,
-                    wrong: wrongCount,
-                    mistakes: mistakesArr
-                });
-                if (p.history.length > 100) p.history.pop();
-                saveStorage();
+            const tErr = {}, mErr = {};
+            mistakesArr.forEach(m => {
+                tErr[m.base] = (tErr[m.base] || 0) + m.count;
+                mErr[m.mult] = (mErr[m.mult] || 0) + m.count;
+            });
+
+            // Save to persistent account if NOT Guest
+            const saveStatus = document.getElementById('sum-save-status');
+            if (!isGuest() && activeUserKey) {
+                const accounts = readAccounts();
+                const acc = accounts[activeUserKey];
+                if (acc && totalAttempted > 0) {
+                    acc.sessions.unshift({
+                        date: new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }),
+                        mode: currentModeLabel,
+                        totalTimeSec,
+                        avgSec,
+                        accuracy,
+                        correct: firstTryCorrect,
+                        wrong: wrongCount
+                    });
+                    if (!acc.weakTables) acc.weakTables = {};
+                    if (!acc.weakMultipliers) acc.weakMultipliers = {};
+                    if (!acc.wrongItems) acc.wrongItems = {};
+
+                    mistakesArr.forEach(m => {
+                        acc.weakTables[m.base] = (acc.weakTables[m.base] || 0) + m.count;
+                        acc.weakMultipliers[m.mult] = (acc.weakMultipliers[m.mult] || 0) + m.count;
+                        const k = `${m.base}x${m.mult}`;
+                        if (!acc.wrongItems[k]) {
+                            acc.wrongItems[k] = { base: m.base, mult: m.mult, answer: m.answer, count: 0 };
+                        }
+                        acc.wrongItems[k].count += m.count;
+                    });
+                    writeAccounts(accounts);
+                }
+                saveStatus.textContent = `✓ บันทึกผลลงบัญชี "${acc ? acc.displayName : ''}" เรียบร้อยแล้ว`;
+                saveStatus.className = 'text-xs sm:text-sm font-medium text-emerald-400';
+            } else {
+                saveStatus.textContent = '⚡ โหมดด่วน — ผลลัพธ์รอบนี้ไม่ได้ถูกบันทึกถาวร';
+                saveStatus.className = 'text-xs sm:text-sm font-medium text-amber-300';
             }
 
             // Populate Summary UI
-            document.getElementById('sum-profile-name').textContent = p ? p.name : '';
             document.getElementById('sum-time').textContent = formatTime(totalTimeSec);
             document.getElementById('sum-avg').textContent = `${avgSec}s`;
             document.getElementById('sum-acc').textContent = `${accuracy}%`;
@@ -1285,37 +1232,31 @@
 
             const weakWrap = document.getElementById('sum-weak-wrap');
             const perfect = document.getElementById('sum-perfect');
-            const tblWrap = document.getElementById('sum-table-wrap');
-            const btnRetry = document.getElementById('btn-retry-round');
+            const mWrap = document.getElementById('sum-mistakes-wrap');
+            const btnRetry = document.getElementById('btn-retry-now');
 
             if (mistakesArr.length === 0) {
                 weakWrap.classList.add('hidden');
-                tblWrap.classList.add('hidden');
+                mWrap.classList.add('hidden');
                 btnRetry.classList.add('hidden');
                 perfect.classList.remove('hidden');
             } else {
                 perfect.classList.add('hidden');
                 weakWrap.classList.remove('hidden');
-                tblWrap.classList.remove('hidden');
+                mWrap.classList.remove('hidden');
                 btnRetry.classList.remove('hidden');
-                document.getElementById('retry-round-count').textContent = mistakesArr.length;
-
-                const tErr = {}, mErr = {};
-                mistakesArr.forEach(m => {
-                    tErr[m.base] = (tErr[m.base] || 0) + m.count;
-                    mErr[m.mult] = (mErr[m.mult] || 0) + m.count;
-                });
+                document.getElementById('retry-now-count').textContent = mistakesArr.length;
 
                 document.getElementById('sum-weak-tables').innerHTML = Object.entries(tErr)
                     .sort((a, b) => b[1] - a[1])
-                    .map(([b, c]) => `<span class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-semibold tabular-nums">แม่ ${b} <span class="text-rose-400/80">(${c} ครั้ง)</span></span>`).join('');
+                    .map(([t, c]) => `<span class="px-3 py-1 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-semibold tabular-nums">แม่ ${t} (${c} ครั้ง)</span>`).join('');
 
                 document.getElementById('sum-weak-mults').innerHTML = Object.entries(mErr)
                     .sort((a, b) => b[1] - a[1])
-                    .map(([m, c]) => `<span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-semibold tabular-nums">×${m} <span class="text-amber-400/80">(${c} ครั้ง)</span></span>`).join('');
+                    .map(([m, c]) => `<span class="px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-semibold tabular-nums">×${m} (${c} ครั้ง)</span>`).join('');
 
                 document.getElementById('sum-mistakes-tbody').innerHTML = mistakesArr.map(m => `
-                    <tr class="hover:bg-navy-850/60 transition-colors">
+                    <tr class="hover:bg-navy-850/50">
                         <td class="py-3 px-4 font-bold text-white tabular-nums">${m.base} × ${m.mult}</td>
                         <td class="py-3 px-4 text-rose-400 tabular-nums">${m.wrongInputs.join(', ')}</td>
                         <td class="py-3 px-4 font-bold text-emerald-400 tabular-nums">${m.answer}</td>
@@ -1324,146 +1265,27 @@
                 `).join('');
             }
 
-            syncUIWithProfile();
-            navigateTo('summary');
+            setActiveScreen('summary');
         }
 
-        // ================= HISTORY & WEAK POINTS BANK =================
-        function renderHistoryAndBank() {
-            const p = getActiveProfile();
-            if (!p) return;
-            document.getElementById('hist-profile-name').textContent = p.name;
-
-            // Render Weak Bank
-            const bankEntries = Object.values(p.weakPoints || {}).sort((a, b) => b.count - a.count || a.base - b.base || a.mult - b.mult);
-            document.getElementById('bank-count-badge').textContent = `${bankEntries.length} ข้อ`;
-            document.getElementById('btn-fix-all-bank').disabled = bankEntries.length === 0;
-
-            const bankEmpty = document.getElementById('bank-empty');
-            const bankGrid = document.getElementById('bank-list-grid');
-            const bankStats = document.getElementById('bank-stats-grid');
-
-            if (bankEntries.length === 0) {
-                bankEmpty.classList.remove('hidden');
-                bankGrid.classList.add('hidden');
-                bankStats.classList.add('hidden');
-            } else {
-                bankEmpty.classList.add('hidden');
-                bankGrid.classList.remove('hidden');
-                bankStats.classList.remove('hidden');
-
-                const tErr = {}, mErr = {};
-                bankEntries.forEach(w => {
-                    tErr[w.base] = (tErr[w.base] || 0) + w.count;
-                    mErr[w.mult] = (mErr[w.mult] || 0) + w.count;
-                });
-
-                document.getElementById('bank-weak-tables').innerHTML = Object.entries(tErr)
-                    .sort((a, b) => b[1] - a[1])
-                    .map(([b, c]) => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold tabular-nums">แม่ ${b} (${c})</span>`).join('');
-
-                document.getElementById('bank-weak-mults').innerHTML = Object.entries(mErr)
-                    .sort((a, b) => b[1] - a[1])
-                    .map(([m, c]) => `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold tabular-nums">×${m} (${c})</span>`).join('');
-
-                bankGrid.innerHTML = bankEntries.map(w => `
-                    <div class="bg-navy-850 border border-slate-800 hover:border-rose-500/40 rounded-xl p-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="text-sm font-bold text-white tabular-nums">${w.base} × ${w.mult} = <span class="text-emerald-400">${w.answer}</span></div>
-                            <div class="text-[10px] text-rose-400">พลาดสะสม ${w.count} ครั้ง</div>
-                        </div>
-                        <button onclick="removeWeakPoint('${w.base}x${w.mult}')" title="จำแม่นแล้ว ลบออก" class="px-2 py-1 rounded-lg bg-navy-950 hover:bg-emerald-500/20 text-slate-400 hover:text-emerald-400 text-xs transition-colors">
-                            ✓
-                        </button>
-                    </div>
-                `).join('');
-            }
-
-            // Render History List
-            const hist = p.history || [];
-            document.getElementById('history-count-text').textContent = `${hist.length} รอบ`;
-            const hEmpty = document.getElementById('history-empty');
-            const hList = document.getElementById('history-list');
-
-            if (hist.length === 0) {
-                hEmpty.classList.remove('hidden');
-                hList.innerHTML = '';
-            } else {
-                hEmpty.classList.add('hidden');
-                hList.innerHTML = hist.map((item, idx) => `
-                    <div class="bg-navy-850 border border-slate-800 rounded-2xl p-4 transition-all">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="text-sm font-bold text-white">${escapeHtml(item.mode)}</span>
-                                    <span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>
-                                </div>
-                                <div class="flex items-center gap-3 mt-1.5 text-xs tabular-nums flex-wrap">
-                                    <span class="text-slate-300">เวลา <strong class="text-white">${formatTime(item.totalTimeSec)}</strong></span>
-                                    <span class="text-slate-300">เฉลี่ย <strong class="text-indigo-400">${item.avgSec}s</strong></span>
-                                    <span class="text-slate-300">แม่นยำ <strong class="text-emerald-400">${item.accuracy}%</strong></span>
-                                    <span class="text-emerald-400">ถูก ${item.correct}</span>
-                                    <span class="text-rose-400">ผิด ${item.wrong}</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                ${item.mistakes && item.mistakes.length > 0 ? `
-                                    <button onclick="toggleHistoryDetails('hdet-${idx}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-slate-700 text-xs text-slate-300">
-                                        ดูข้อที่ผิด (${item.mistakes.length})
-                                    </button>
-                                ` : ''}
-                                <button onclick="deleteHistoryItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs">
-                                    ลบ
-                                </button>
-                            </div>
-                        </div>
-                        <div id="hdet-${idx}" class="hidden mt-3 pt-3 border-t border-slate-800 flex flex-wrap gap-2">
-                            ${(item.mistakes || []).map(m => `
-                                <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-rose-500/25 text-xs tabular-nums text-slate-200">
-                                    ${m.base}×${m.mult}=<strong class="text-emerald-400">${m.answer}</strong> <span class="text-rose-400">(ตอบ ${m.wrongInputs.join(',')})</span>
-                                </span>
-                            `).join('')}
-                        </div>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function toggleHistoryDetails(elId) {
-            const el = document.getElementById(elId);
-            if (el) el.classList.toggle('hidden');
-        }
-
-        function removeWeakPoint(key) {
-            const p = getActiveProfile();
-            if (!p || !p.weakPoints[key]) return;
-            delete p.weakPoints[key];
-            saveStorage();
-            syncUIWithProfile();
-            renderHistoryAndBank();
-            showToast('ลบออกจากคลังจุดอ่อนแล้ว');
-        }
-
-        function deleteHistoryItem(id) {
-            const p = getActiveProfile();
-            if (!p) return;
-            p.history = (p.history || []).filter(h => h.id !== id);
-            saveStorage();
-            renderHistoryAndBank();
-            showToast('ลบบันทึกรอบนี้แล้ว');
-        }
-
-        // ================= INITIALIZE =================
+        // ================= AUTO-RESTORE ON PAGE LOAD =================
         function initApp() {
-            loadStorage();
-            buildTableSelector();
-            selectPresetRange(13, 25); // Default quick highlight
-
-            if (!getActiveProfile()) {
-                openProfileModal();
-            } else {
-                syncUIWithProfile();
+            initRangeSelects();
+            const savedActive = localStorage.getItem(ACTIVE_USER_KEY);
+            if (savedActive === GUEST_SENTINEL) {
+                activeUserKey = GUEST_SENTINEL;
+                setActiveScreen('dashboard');
+            } else if (savedActive) {
+                const accounts = readAccounts();
+                if (accounts[savedActive]) {
+                    activeUserKey = savedActive;
+                    setActiveScreen('dashboard');
+                    return;
+                } else {
+                    localStorage.removeItem(ACTIVE_USER_KEY);
+                }
             }
+            setActiveScreen('auth');
         }
 
         initApp();
