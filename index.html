@@ -64,27 +64,93 @@
         input[type=number] {
             -moz-appearance: textfield;
         }
+        /* Custom range slider styling for dark slate/indigo theme */
+        input[type="range"].sound-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].sound-slider::-webkit-slider-runnable-track {
+            background: #334155;
+            height: 0.375rem;
+            border-radius: 9999px;
+        }
+        input[type="range"].sound-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #6366f1;
+            height: 1rem;
+            width: 1rem;
+            border-radius: 9999px;
+            border: 2px solid #e0e7ff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].sound-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background-color: #818cf8;
+        }
+        input[type="range"].sound-slider::-moz-range-track {
+            background: #334155;
+            height: 0.375rem;
+            border-radius: 9999px;
+        }
+        input[type="range"].sound-slider::-moz-range-thumb {
+            background-color: #6366f1;
+            height: 1rem;
+            width: 1rem;
+            border-radius: 9999px;
+            border: 2px solid #e0e7ff;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
 
     <!-- Header / Top Navigation -->
     <header class="w-full border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-20">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
                     <span class="text-white font-bold text-lg">×</span>
                 </div>
-                <div>
-                    <h1 class="font-semibold text-slate-100 text-sm sm:text-base leading-tight">ฝึกพิมพ์สูตรคูณ 2–25</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-400">สปีดเทสต์เตรียมสอบตำรวจ / สอบแข่งขัน</p>
+                <div class="truncate">
+                    <h1 class="font-semibold text-slate-100 text-sm sm:text-base leading-tight truncate">ฝึกพิมพ์สูตรคูณ 2–25</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-400 truncate">สปีดเทสต์เตรียมสอบตำรวจ / สอบแข่งขัน</p>
                 </div>
             </div>
             
-            <!-- Live Timer Badge (visible during quiz) -->
-            <div id="header-timer" class="hidden items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="timer-display" class="tabular-nums font-semibold text-emerald-400 text-sm sm:text-base">00:00</span>
+            <!-- Right Header Controls: Timer & Sound Mute Button -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Live Timer Badge (visible during quiz) -->
+                <div id="header-timer" class="hidden items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="timer-display" class="tabular-nums font-semibold text-emerald-400 text-sm sm:text-base">00:00</span>
+                </div>
+
+                <!-- Sound Mute/Unmute Toggle Button -->
+                <button 
+                    id="header-mute-btn" 
+                    type="button"
+                    onclick="toggleSoundEnabled()" 
+                    title="เปิด/ปิดเสียง (กด M)"
+                    aria-label="เปิดหรือปิดเสียง"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-indigo-300 transition-all active:scale-95"
+                >
+                    <!-- Speaker ON SVG -->
+                    <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <!-- Speaker OFF SVG -->
+                    <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
@@ -105,23 +171,23 @@
 
                 <!-- Quick Presets -->
                 <div class="space-y-3 mb-6">
-                    <button onclick="startFullPractice()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-base sm:text-lg shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-between">
+                    <button onclick="SoundEngine.playClick(); startFullPractice();" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-base sm:text-lg shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-between">
                         <span>🚀 เริ่มฝึกทั้งหมด (แม่ 2–25)</span>
                         <span class="text-xs font-normal bg-white/20 px-2.5 py-1 rounded-lg">264 ข้อ</span>
                     </button>
 
                     <div class="grid grid-cols-2 gap-3">
-                        <button onclick="setRangeAndStart(2, 12)" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-indigo-500/50 text-slate-200 font-medium text-sm transition-all active:scale-[0.98]">
+                        <button onclick="SoundEngine.playClick(); setRangeAndStart(2, 12);" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-indigo-500/50 text-slate-200 font-medium text-sm transition-all active:scale-[0.98]">
                             แม่ 2–12 <span class="text-slate-400 text-xs block sm:inline">(121 ข้อ)</span>
                         </button>
-                        <button onclick="setRangeAndStart(13, 25)" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-indigo-500/50 text-slate-200 font-medium text-sm transition-all active:scale-[0.98]">
+                        <button onclick="SoundEngine.playClick(); setRangeAndStart(13, 25);" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-indigo-500/50 text-slate-200 font-medium text-sm transition-all active:scale-[0.98]">
                             แม่ 13–25 <span class="text-slate-400 text-xs block sm:inline">(143 ข้อ)</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Custom Range Selector -->
-                <div class="bg-slate-850 border border-slate-800 rounded-2xl p-4 mb-6">
+                <div class="bg-slate-850 border border-slate-800 rounded-2xl p-4 mb-5">
                     <label class="block text-xs font-medium text-slate-400 mb-3">หรือเลือกช่วงแม่ที่ต้องการฝึกเอง</label>
                     <div class="flex items-center gap-3">
                         <div class="flex-1">
@@ -138,13 +204,13 @@
                             </select>
                         </div>
                     </div>
-                    <button onclick="startCustomPractice()" class="w-full mt-3 py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600/20 border border-slate-700 hover:border-indigo-500/40 text-indigo-300 font-medium text-sm transition-all">
+                    <button onclick="SoundEngine.playClick(); startCustomPractice();" class="w-full mt-3 py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600/20 border border-slate-700 hover:border-indigo-500/40 text-indigo-300 font-medium text-sm transition-all">
                         เริ่มฝึกตามช่วงที่เลือก
                     </button>
                 </div>
 
-                <!-- Settings Toggle -->
-                <div class="flex items-center justify-between px-2">
+                <!-- Auto-Check Setting Toggle -->
+                <div class="flex items-center justify-between px-2 mb-5">
                     <div>
                         <p class="text-sm font-medium text-slate-200">ตรวจคำตอบอัตโนมัติ</p>
                         <p class="text-xs text-slate-400">ไม่ต้องกด Enter เมื่อพิมพ์ครบจำนวนหลักของคำตอบ</p>
@@ -153,6 +219,86 @@
                         <input type="checkbox" id="home-auto-check" class="sr-only peer" checked onchange="syncAutoCheck(this.checked)">
                         <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                     </label>
+                </div>
+
+                <!-- Sound Settings Panel -->
+                <div class="bg-slate-850 border border-slate-800 rounded-2xl p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-indigo-400 text-base">🔊</span>
+                            <div>
+                                <h3 class="text-sm font-semibold text-slate-200 leading-tight">ตั้งค่าระบบเสียง</h3>
+                                <p class="text-[11px] text-slate-400">กดปุ่ม M เพื่อเปิด/ปิดเสียงได้อย่างรวดเร็ว</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="sound-enabled-toggle" class="sr-only peer" checked onchange="SoundEngine.setEnabled(this.checked); updateSoundUI();">
+                            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+                    </div>
+
+                    <!-- Volume Slider + Test Button -->
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-slate-400 shrink-0">ระดับเสียง</span>
+                        <input 
+                            type="range" 
+                            id="sound-volume-slider" 
+                            min="0" 
+                            max="100" 
+                            value="70" 
+                            oninput="onVolumeChange(this.value)"
+                            class="sound-slider flex-1"
+                        >
+                        <span id="sound-volume-label" class="text-xs font-semibold tabular-nums text-indigo-300 w-9 text-right">70%</span>
+                        <button 
+                            type="button"
+                            onclick="SoundEngine.playTestSound()" 
+                            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600/25 border border-slate-700 hover:border-indigo-500/40 text-xs font-medium text-indigo-300 transition-all active:scale-95 shrink-0"
+                        >
+                            ทดสอบเสียง
+                        </button>
+                    </div>
+
+                    <!-- Sound Theme Selector -->
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-2">รูปแบบโทนเสียง</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" data-sound-theme="crisp" onclick="selectSoundTheme('crisp')" class="sound-theme-btn py-2 px-2 rounded-xl border text-xs font-medium transition-all active:scale-95">
+                                คมชัด
+                            </button>
+                            <button type="button" data-sound-theme="arcade" onclick="selectSoundTheme('arcade')" class="sound-theme-btn py-2 px-2 rounded-xl border text-xs font-medium transition-all active:scale-95">
+                                อาร์เคด
+                            </button>
+                            <button type="button" data-sound-theme="soft" onclick="selectSoundTheme('soft')" class="sound-theme-btn py-2 px-2 rounded-xl border text-xs font-medium transition-all active:scale-95">
+                                นุ่มนวล
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Extra Sound Toggles -->
+                    <div class="pt-3 border-t border-slate-800/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-medium text-slate-200">เสียงพิมพ์ตัวเลข</p>
+                                <p class="text-[11px] text-slate-500">เสียงคลิกเบาๆ ทุกครั้งที่กดแป้นตัวเลข</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="sound-keytick-toggle" class="sr-only peer" onchange="SoundEngine.setKeyTick(this.checked); if(this.checked) SoundEngine.playKeyTick();">
+                                <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-medium text-slate-200">เสียงอ่านโจทย์ภาษาไทย</p>
+                                <p id="voice-support-note" class="text-[11px] text-slate-500">อ่านโจทย์ออกเสียงอัตโนมัติ (เช่น "เจ็ด คูณ แปด")</p>
+                            </div>
+                            <label id="voice-toggle-label" class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="home-voice-toggle" class="sr-only peer" onchange="syncVoiceEnabled(this.checked)">
+                                <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                            </label>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -173,21 +319,32 @@
             <!-- Quiz Card -->
             <div id="quiz-card" class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl shadow-black/40 transition-colors duration-200">
                 
-                <!-- Current Table Header & Mini Progress -->
+                <!-- Current Table Header & Mini Controls -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center flex-wrap gap-2">
                         <span class="px-3 py-1 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-semibold text-sm">
                             แม่ <span id="current-table-badge">2</span>
+                        </span>
+                        <span id="streak-badge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold text-xs tabular-nums animate-pop">
+                            🔥 ×3
                         </span>
                         <span class="text-xs text-slate-400 tabular-nums" id="table-step-text">(ข้อที่ 1/11 ในแม่นี้)</span>
                     </div>
                     
-                    <!-- Mini Auto-check toggle in quiz -->
-                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-slate-400">
-                        <span>ตรวจอัตโนมัติ</span>
-                        <input type="checkbox" id="quiz-auto-check" class="sr-only peer" checked onchange="syncAutoCheck(this.checked)">
-                        <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute relative after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
-                    </label>
+                    <!-- Mini toggles in quiz -->
+                    <div class="flex items-center gap-3">
+                        <label id="quiz-voice-wrap" class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-slate-400">
+                            <span>อ่านโจทย์</span>
+                            <input type="checkbox" id="quiz-voice-toggle" class="sr-only peer" onchange="syncVoiceEnabled(this.checked)">
+                            <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute relative after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-slate-400">
+                            <span>ตรวจอัตโนมัติ</span>
+                            <input type="checkbox" id="quiz-auto-check" class="sr-only peer" checked onchange="syncAutoCheck(this.checked)">
+                            <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute relative after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+                    </div>
                 </div>
 
                 <!-- Table Multiplier Pills (x2 ... x12) -->
@@ -202,6 +359,20 @@
                         <span class="text-indigo-400 text-4xl sm:text-6xl">×</span>
                         <span id="q-mult">2</span>
                         <span class="text-slate-600 text-4xl sm:text-6xl">=</span>
+                        <!-- Replay Voice Button (visible when voiceEnabled is true) -->
+                        <button 
+                            id="btn-repeat-voice"
+                            type="button" 
+                            onclick="repeatCurrentQuestionVoice()"
+                            title="ฟังโจทย์ซ้ำ"
+                            aria-label="ฟังโจทย์ซ้ำ"
+                            class="hidden w-10 h-10 rounded-xl bg-slate-800 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-500/40 text-indigo-300 items-center justify-center transition-all active:scale-95 ml-1"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                        </button>
                     </div>
                 </div>
 
@@ -230,7 +401,7 @@
                     <button id="btn-skip" onclick="skipQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition-all active:scale-95">
                         ข้ามข้อนี้ (นับว่าผิด)
                     </button>
-                    <button onclick="finishQuiz()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-medium text-sm transition-all active:scale-95">
+                    <button onclick="SoundEngine.playClick(); finishQuiz();" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-medium text-sm transition-all active:scale-95">
                         จบการฝึกและดูสรุปผล
                     </button>
                 </div>
@@ -332,13 +503,13 @@
 
                 <!-- Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <button id="btn-retry-mistakes" onclick="retryMistakes()" class="hidden px-6 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-rose-500/20 transition-all active:scale-95">
+                    <button id="btn-retry-mistakes" onclick="SoundEngine.playClick(); retryMistakes();" class="hidden px-6 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-rose-500/20 transition-all active:scale-95">
                         🔄 ฝึกซ้ำเฉพาะข้อที่ผิด (<span id="retry-count">0</span> ข้อ)
                     </button>
-                    <button onclick="startFullPractice()" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
+                    <button onclick="SoundEngine.playClick(); startFullPractice();" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
                         🚀 เริ่มใหม่ทั้งหมด (แม่ 2–25)
                     </button>
-                    <button onclick="showScreen('home')" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm sm:text-base transition-all active:scale-95">
+                    <button onclick="SoundEngine.playClick(); showScreen('home');" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm sm:text-base transition-all active:scale-95">
                         กลับหน้าหลัก
                     </button>
                 </div>
@@ -349,15 +520,305 @@
 
     <!-- Footer -->
     <footer class="py-4 text-center text-xs text-slate-600">
-        ฝึกวันละนิด คิดเลขไวขึ้นชัวร์ • รองรับทั้ง Numpad คอมพิวเตอร์ และคีย์บอร์ดตัวเลขมือถือ
+        ฝึกวันละนิด คิดเลขไวขึ้นชัวร์ • รองรับทั้ง Numpad คอมพิวเตอร์ และคีย์บอร์ดตัวเลขมือถือ (กด M เปิด/ปิดเสียง)
     </footer>
 
     <script>
+        // ================= SOUND ENGINE (WEB AUDIO API + SPEECH SYNTHESIS) =================
+        const SoundEngine = (() => {
+            const STORAGE_KEY = 'mult_sound_settings';
+            const DEFAULT_SETTINGS = {
+                enabled: true,
+                volume: 0.7,
+                theme: 'crisp', // 'crisp' | 'arcade' | 'soft'
+                voiceEnabled: false,
+                keyTickEnabled: false
+            };
+
+            let settings = { ...DEFAULT_SETTINGS };
+            let ctx = null;
+            let unlocked = false;
+
+            const isSpeechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+
+            function loadSettings() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        settings = {
+                            enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : DEFAULT_SETTINGS.enabled,
+                            volume: typeof parsed.volume === 'number' ? Math.min(1, Math.max(0, parsed.volume)) : DEFAULT_SETTINGS.volume,
+                            theme: ['crisp', 'arcade', 'soft'].includes(parsed.theme) ? parsed.theme : DEFAULT_SETTINGS.theme,
+                            voiceEnabled: typeof parsed.voiceEnabled === 'boolean' ? parsed.voiceEnabled : DEFAULT_SETTINGS.voiceEnabled,
+                            keyTickEnabled: typeof parsed.keyTickEnabled === 'boolean' ? parsed.keyTickEnabled : DEFAULT_SETTINGS.keyTickEnabled
+                        };
+                    }
+                } catch (e) {
+                    // Fallback to default settings if localStorage is blocked
+                }
+            }
+
+            function saveSettings() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+                } catch (e) {
+                    // Ignore storage quota / privacy mode errors
+                }
+            }
+
+            function getContext() {
+                try {
+                    if (!ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return null;
+                        ctx = new AudioCtx();
+                    }
+                    if (ctx.state === 'suspended') {
+                        ctx.resume().catch(() => {});
+                    }
+                    return ctx;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function unlock() {
+                if (unlocked && ctx && ctx.state === 'running') return;
+                const audioCtx = getContext();
+                if (!audioCtx) return;
+                try {
+                    // Create a tiny silent buffer to unlock audio on iOS/Safari
+                    const buffer = audioCtx.createBuffer(1, 1, 22050);
+                    const source = audioCtx.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(audioCtx.destination);
+                    source.start(0);
+                    unlocked = true;
+                } catch (e) {}
+            }
+
+            // Generic tone helper with envelope & optional lowpass filter
+            function playTone({ freq, endFreq = null, duration = 0.1, type = 'sine', gain = 0.25, delay = 0, filterFreq = null }) {
+                if (!settings.enabled || settings.volume <= 0) return;
+                const audioCtx = getContext();
+                if (!audioCtx) return;
+                try {
+                    const now = audioCtx.currentTime + delay;
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (endFreq !== null) {
+                        osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+                    }
+
+                    const targetGain = Math.max(0.0001, gain * settings.volume);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.linearRampToValueAtTime(targetGain, now + 0.008);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    if (filterFreq) {
+                        const filter = audioCtx.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(filterFreq, now);
+                        osc.connect(filter);
+                        filter.connect(g);
+                    } else {
+                        osc.connect(g);
+                    }
+                    g.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + duration + 0.02);
+                } catch (e) {}
+            }
+
+            function playClick() {
+                if (!settings.enabled || settings.volume <= 0) return;
+                if (settings.theme === 'arcade') {
+                    playTone({ freq: 520, endFreq: 380, duration: 0.045, type: 'square', gain: 0.07, filterFreq: 1800 });
+                } else if (settings.theme === 'soft') {
+                    playTone({ freq: 440, duration: 0.06, type: 'sine', gain: 0.1 });
+                } else {
+                    playTone({ freq: 620, endFreq: 480, duration: 0.04, type: 'triangle', gain: 0.1 });
+                }
+            }
+
+            function playKeyTick() {
+                if (!settings.enabled || !settings.keyTickEnabled || settings.volume <= 0) return;
+                if (settings.theme === 'arcade') {
+                    playTone({ freq: 720, duration: 0.025, type: 'square', gain: 0.04, filterFreq: 2000 });
+                } else if (settings.theme === 'soft') {
+                    playTone({ freq: 500, duration: 0.03, type: 'sine', gain: 0.05 });
+                } else {
+                    playTone({ freq: 880, endFreq: 660, duration: 0.025, type: 'triangle', gain: 0.05 });
+                }
+            }
+
+            function playCorrect(streakCount = 0) {
+                if (!settings.enabled || settings.volume <= 0) return;
+                // Cap pitch ramp to 8 steps so it never gets piercingly high
+                const step = Math.min(Math.max(0, streakCount - 1), 7);
+                const pitchMultiplier = Math.pow(1.06, step);
+
+                if (settings.theme === 'arcade') {
+                    const base = 523.25 * pitchMultiplier; // C5
+                    playTone({ freq: base, duration: 0.065, type: 'square', gain: 0.11, filterFreq: 2200 });
+                    playTone({ freq: base * 1.25, duration: 0.09, type: 'triangle', gain: 0.14, delay: 0.055 });
+                } else if (settings.theme === 'soft') {
+                    const base = 523.25 * pitchMultiplier;
+                    playTone({ freq: base, duration: 0.22, type: 'sine', gain: 0.16 });
+                    playTone({ freq: base * 1.5, duration: 0.26, type: 'sine', gain: 0.1, delay: 0.04 });
+                } else {
+                    // crisp
+                    const base = 587.33 * pitchMultiplier; // D5
+                    playTone({ freq: base, duration: 0.075, type: 'sine', gain: 0.18 });
+                    playTone({ freq: base * 1.25, duration: 0.11, type: 'triangle', gain: 0.14, delay: 0.05 });
+                }
+            }
+
+            function playWrong() {
+                if (!settings.enabled || settings.volume <= 0) return;
+                if (settings.theme === 'arcade') {
+                    playTone({ freq: 190, endFreq: 130, duration: 0.18, type: 'square', gain: 0.12, filterFreq: 650 });
+                } else if (settings.theme === 'soft') {
+                    playTone({ freq: 220, endFreq: 165, duration: 0.2, type: 'sine', gain: 0.18, filterFreq: 700 });
+                } else {
+                    // crisp
+                    playTone({ freq: 210, endFreq: 145, duration: 0.17, type: 'triangle', gain: 0.22, filterFreq: 700 });
+                }
+            }
+
+            function playSkip() {
+                if (!settings.enabled || settings.volume <= 0) return;
+                if (settings.theme === 'arcade') {
+                    playTone({ freq: 380, endFreq: 210, duration: 0.11, type: 'square', gain: 0.07, filterFreq: 1200 });
+                } else if (settings.theme === 'soft') {
+                    playTone({ freq: 360, endFreq: 240, duration: 0.13, type: 'sine', gain: 0.11 });
+                } else {
+                    playTone({ freq: 420, endFreq: 250, duration: 0.1, type: 'triangle', gain: 0.13 });
+                }
+            }
+
+            function playTableClear() {
+                if (!settings.enabled || settings.volume <= 0) return;
+                const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 arpeggio
+                if (settings.theme === 'arcade') {
+                    notes.forEach((n, i) => {
+                        playTone({ freq: n, duration: 0.12, type: 'square', gain: 0.1, delay: i * 0.07, filterFreq: 2400 });
+                    });
+                } else if (settings.theme === 'soft') {
+                    notes.forEach((n, i) => {
+                        playTone({ freq: n, duration: 0.3, type: 'sine', gain: 0.14, delay: i * 0.08 });
+                    });
+                } else {
+                    notes.forEach((n, i) => {
+                        playTone({ freq: n, duration: 0.14, type: 'triangle', gain: 0.15, delay: i * 0.065 });
+                    });
+                }
+            }
+
+            function playFinish(isPerfect = false) {
+                if (!settings.enabled || settings.volume <= 0) return;
+                if (isPerfect) {
+                    // 4-note victory fanfare (C5 E5 G5 C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    const type = settings.theme === 'arcade' ? 'square' : (settings.theme === 'soft' ? 'sine' : 'triangle');
+                    const filterFreq = settings.theme === 'arcade' ? 2400 : null;
+                    notes.forEach((n, i) => {
+                        const dur = i === notes.length - 1 ? 0.38 : 0.14;
+                        playTone({ freq: n, duration: dur, type, gain: settings.theme === 'arcade' ? 0.1 : 0.16, delay: i * 0.09, filterFreq });
+                    });
+                } else {
+                    // Short gentle finish chime
+                    const notes = [440, 554.37, 659.25];
+                    const type = settings.theme === 'arcade' ? 'triangle' : 'sine';
+                    notes.forEach((n, i) => {
+                        playTone({ freq: n, duration: i === 2 ? 0.32 : 0.14, type, gain: 0.15, delay: i * 0.09 });
+                    });
+                }
+            }
+
+            function playTestSound() {
+                if (!settings.enabled || settings.volume <= 0) return;
+                playCorrect(2);
+            }
+
+            function cancelSpeech() {
+                if (!isSpeechSupported) return;
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+
+            function speakQuestion(base, mult) {
+                if (!isSpeechSupported || !settings.voiceEnabled || !settings.enabled) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(`${base} คูณ ${mult}`);
+                    utter.lang = 'th-TH';
+                    utter.rate = 1.15;
+                    utter.volume = Math.min(1, Math.max(0.1, settings.volume));
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {}
+            }
+
+            loadSettings();
+
+            return {
+                getSettings: () => ({ ...settings }),
+                isSpeechSupported: () => isSpeechSupported,
+                unlock,
+                setEnabled(val) {
+                    settings.enabled = !!val;
+                    if (!settings.enabled) cancelSpeech();
+                    saveSettings();
+                },
+                setVolume(val) {
+                    settings.volume = Math.min(1, Math.max(0, Number(val)));
+                    saveSettings();
+                },
+                setTheme(theme) {
+                    if (['crisp', 'arcade', 'soft'].includes(theme)) {
+                        settings.theme = theme;
+                        saveSettings();
+                    }
+                },
+                setKeyTick(val) {
+                    settings.keyTickEnabled = !!val;
+                    saveSettings();
+                },
+                setVoiceEnabled(val) {
+                    settings.voiceEnabled = isSpeechSupported ? !!val : false;
+                    if (!settings.voiceEnabled) cancelSpeech();
+                    saveSettings();
+                },
+                playClick,
+                playKeyTick,
+                playCorrect,
+                playWrong,
+                playSkip,
+                playTableClear,
+                playFinish,
+                playTestSound,
+                speakQuestion,
+                cancelSpeech
+            };
+        })();
+
+        // Unlock Web Audio on first user interaction
+        ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+            window.addEventListener(evt, () => SoundEngine.unlock(), { once: true, passive: true });
+        });
+
         // ================= STATE & VARIABLES =================
         let questions = [];          // Array of { base, mult, answer }
         let currentIndex = 0;
         let autoCheck = true;
         let isRetryMode = false;
+        let isTransitioning = false; // Prevent double-submit during 140ms transition
+        let streak = 0;              // Consecutive first-try correct answers
 
         // Timer state
         let timerInterval = null;
@@ -381,8 +842,9 @@
         const answerInput = document.getElementById('answer-input');
         const feedbackText = document.getElementById('feedback-text');
         const quizCard = document.getElementById('quiz-card');
+        const streakBadge = document.getElementById('streak-badge');
 
-        // ================= INITIALIZATION =================
+        // ================= INITIALIZATION & SOUND UI SYNC =================
         function initSelects() {
             const startSel = document.getElementById('start-table');
             const endSel = document.getElementById('end-table');
@@ -396,6 +858,103 @@
             endSel.value = 25;
         }
         initSelects();
+
+        function updateSoundUI() {
+            const s = SoundEngine.getSettings();
+
+            // Header mute icon
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !s.enabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', s.enabled);
+
+            // Home panel controls
+            document.getElementById('sound-enabled-toggle').checked = s.enabled;
+            const pct = Math.round(s.volume * 100);
+            document.getElementById('sound-volume-slider').value = pct;
+            document.getElementById('sound-volume-label').textContent = `${pct}%`;
+            document.getElementById('sound-keytick-toggle').checked = s.keyTickEnabled;
+
+            // Theme buttons highlight
+            document.querySelectorAll('.sound-theme-btn').forEach(btn => {
+                const isActive = btn.dataset.soundTheme === s.theme;
+                if (isActive) {
+                    btn.className = 'sound-theme-btn py-2 px-2 rounded-xl border text-xs font-semibold transition-all active:scale-95 bg-indigo-600/25 border-indigo-500 text-indigo-200 shadow-sm';
+                } else {
+                    btn.className = 'sound-theme-btn py-2 px-2 rounded-xl border text-xs font-medium transition-all active:scale-95 bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-600';
+                }
+            });
+
+            // Speech synthesis support check
+            const supported = SoundEngine.isSpeechSupported();
+            const homeVoiceToggle = document.getElementById('home-voice-toggle');
+            const quizVoiceToggle = document.getElementById('quiz-voice-toggle');
+            const quizVoiceWrap = document.getElementById('quiz-voice-wrap');
+            const voiceNote = document.getElementById('voice-support-note');
+            const voiceToggleLabel = document.getElementById('voice-toggle-label');
+            const btnRepeatVoice = document.getElementById('btn-repeat-voice');
+
+            if (!supported) {
+                voiceNote.textContent = 'เบราว์เซอร์นี้ไม่รองรับเสียงอ่านโจทย์ภาษาไทย';
+                voiceNote.className = 'text-[11px] text-amber-400/80';
+                voiceToggleLabel.classList.add('opacity-40', 'pointer-events-none');
+                quizVoiceWrap.classList.add('hidden');
+                btnRepeatVoice.classList.add('hidden');
+            } else {
+                homeVoiceToggle.checked = s.voiceEnabled;
+                quizVoiceToggle.checked = s.voiceEnabled;
+                btnRepeatVoice.classList.toggle('hidden', !s.voiceEnabled);
+                btnRepeatVoice.classList.toggle('inline-flex', s.voiceEnabled);
+            }
+        }
+
+        function toggleSoundEnabled() {
+            const s = SoundEngine.getSettings();
+            SoundEngine.setEnabled(!s.enabled);
+            updateSoundUI();
+            if (!s.enabled) {
+                SoundEngine.playClick();
+            }
+        }
+
+        function onVolumeChange(val) {
+            SoundEngine.setVolume(val / 100);
+            document.getElementById('sound-volume-label').textContent = `${Math.round(val)}%`;
+        }
+
+        function selectSoundTheme(theme) {
+            SoundEngine.setTheme(theme);
+            updateSoundUI();
+            SoundEngine.playTestSound();
+        }
+
+        function syncVoiceEnabled(val) {
+            SoundEngine.setVoiceEnabled(val);
+            updateSoundUI();
+            if (val && !screenQuiz.classList.contains('hidden') && currentIndex < questions.length) {
+                const q = questions[currentIndex];
+                SoundEngine.speakQuestion(q.base, q.mult);
+            }
+            if (!screenQuiz.classList.contains('hidden')) {
+                answerInput.focus();
+            }
+        }
+
+        function repeatCurrentQuestionVoice() {
+            if (currentIndex < questions.length) {
+                const q = questions[currentIndex];
+                SoundEngine.speakQuestion(q.base, q.mult);
+            }
+            answerInput.focus();
+        }
+
+        // Global shortcut: M to Mute/Unmute
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'm' || e.key === 'M') {
+                e.preventDefault();
+                toggleSoundEnabled();
+            }
+        });
+
+        updateSoundUI();
 
         function syncAutoCheck(val) {
             autoCheck = val;
@@ -414,6 +973,7 @@
             headerTimer.classList.remove('flex');
 
             if (name === 'home') {
+                SoundEngine.cancelSpeech();
                 stopTimer();
                 screenHome.classList.remove('hidden');
             } else if (name === 'quiz') {
@@ -421,6 +981,7 @@
                 headerTimer.classList.remove('hidden');
                 headerTimer.classList.add('flex');
             } else if (name === 'summary') {
+                SoundEngine.cancelSpeech();
                 stopTimer();
                 screenSummary.classList.remove('hidden');
             }
@@ -462,15 +1023,32 @@
             currentIndex = 0;
             firstTryCorrect = 0;
             totalAttempted = 0;
+            streak = 0;
+            isTransitioning = false;
             mistakesMap = {};
             tableHistory = [];
             elapsedSeconds = 0;
 
             document.getElementById('mode-badge').classList.toggle('hidden', !isRetryMode);
+            updateStreakBadge();
+            updateSoundUI();
 
             showScreen('quiz');
             startTimer();
             renderQuestion();
+        }
+
+        function updateStreakBadge() {
+            if (streak >= 3) {
+                streakBadge.textContent = `🔥 ×${streak}`;
+                streakBadge.classList.remove('hidden');
+                // Retrigger pop animation
+                streakBadge.classList.remove('animate-pop');
+                void streakBadge.offsetWidth;
+                streakBadge.classList.add('animate-pop');
+            } else {
+                streakBadge.classList.add('hidden');
+            }
         }
 
         // ================= TIMER =================
@@ -504,6 +1082,7 @@
                 return;
             }
 
+            isTransitioning = false;
             const q = questions[currentIndex];
             const prevBase = currentIndex > 0 ? questions[currentIndex - 1].base : null;
             if (prevBase !== null && prevBase !== q.base) {
@@ -558,6 +1137,9 @@
 
             renderRecentHistory();
             answerInput.focus();
+
+            // Read question aloud if voice is enabled
+            SoundEngine.speakQuestion(q.base, q.mult);
         }
 
         function renderRecentHistory() {
@@ -598,7 +1180,7 @@
         }
 
         function submitAnswer() {
-            if (currentIndex >= questions.length) return;
+            if (isTransitioning || currentIndex >= questions.length) return;
             const rawVal = answerInput.value.trim();
             if (rawVal === '') return;
 
@@ -607,9 +1189,17 @@
 
             if (userAns === q.answer) {
                 // Correct!
+                isTransitioning = true;
                 if (!currentQuestionHasError) {
                     firstTryCorrect++;
+                    streak++;
+                    SoundEngine.playCorrect(streak);
+                } else {
+                    // Corrected after a previous mistake: play neutral pitch
+                    SoundEngine.playCorrect(1);
                 }
+                updateStreakBadge();
+
                 totalAttempted++;
                 tableHistory.push({ base: q.base, mult: q.mult, answer: q.answer, hadError: currentQuestionHasError });
 
@@ -619,14 +1209,23 @@
                 feedbackText.textContent = 'ถูกต้อง! ✓';
                 feedbackText.className = 'text-sm font-semibold text-emerald-400';
 
-                currentIndex++;
+                const nextIndex = currentIndex + 1;
+                const clearedTable = !isRetryMode && nextIndex < questions.length && questions[nextIndex].base !== q.base;
+                if (clearedTable) {
+                    SoundEngine.playTableClear();
+                }
+
+                currentIndex = nextIndex;
                 setTimeout(() => {
                     renderQuestion();
                 }, 140);
             } else {
                 // Wrong!
                 currentQuestionHasError = true;
+                streak = 0;
+                updateStreakBadge();
                 recordMistake(q, rawVal);
+                SoundEngine.playWrong();
 
                 // Red shake effect
                 quizCard.classList.remove('animate-shake');
@@ -644,9 +1243,13 @@
         }
 
         function skipQuestion() {
-            if (currentIndex >= questions.length) return;
+            if (isTransitioning || currentIndex >= questions.length) return;
             const q = questions[currentIndex];
             currentQuestionHasError = true;
+            streak = 0;
+            updateStreakBadge();
+            SoundEngine.playSkip();
+
             totalAttempted++;
             recordMistake(q, null);
             tableHistory.push({ base: q.base, mult: q.mult, answer: q.answer, hadError: true });
@@ -657,7 +1260,7 @@
 
         // Input event listeners
         answerInput.addEventListener('input', () => {
-            if (!autoCheck || currentIndex >= questions.length) return;
+            if (isTransitioning || !autoCheck || currentIndex >= questions.length) return;
             const q = questions[currentIndex];
             const requiredLength = String(q.answer).length;
             if (answerInput.value.trim().length >= requiredLength) {
@@ -669,11 +1272,14 @@
             if (e.key === 'Enter') {
                 e.preventDefault();
                 submitAnswer();
+            } else if (/^[0-9]$/.test(e.key)) {
+                SoundEngine.playKeyTick();
             }
         });
 
         // ================= SUMMARY & ANALYTICS =================
         function finishQuiz() {
+            SoundEngine.cancelSpeech();
             stopTimer();
             const totalTimeSec = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
             const attempted = Math.max(0, totalAttempted);
@@ -681,6 +1287,11 @@
             const wrongCount = attempted - firstTryCorrect;
             const accuracy = attempted > 0 ? Math.round((firstTryCorrect / attempted) * 100) : 0;
             const avgSec = attempted > 0 ? (totalTimeSec / attempted).toFixed(1) : '0.0';
+
+            if (attempted > 0) {
+                const isPerfect = mistakeEntries.length === 0;
+                SoundEngine.playFinish(isPerfect);
+            }
 
             document.getElementById('sum-total-time').textContent = formatTime(totalTimeSec);
             document.getElementById('sum-avg-time').textContent = `${avgSec}s`;
